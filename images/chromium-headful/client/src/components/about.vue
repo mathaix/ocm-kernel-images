@@ -3,7 +3,9 @@
     <div class="window">
       <div class="loading" v-if="loading">
         <div class="loader">
-          <img src="../assets/images/logo.svg" alt="loading" aria-hidden="true" class="kernel-logo" />
+          <div class="ocm-wordmark" aria-hidden="true">
+            <span class="ocm-wordmark__open">OpenClaw</span><span class="ocm-wordmark__machines">Machines</span>
+          </div>
         </div>
       </div>
 
@@ -72,19 +74,37 @@
           }
         }
 
+        // OCM wordmark — see connect.vue for design notes.
         .loader {
-          width: 90px;
-          height: 90px;
+          width: auto;
+          height: auto;
           position: relative;
           margin: 0 auto 20px auto;
           display: flex;
           justify-content: center;
           align-items: center;
 
-          .kernel-logo {
-            width: 100%;
-            height: 100%;
-            animation: kernel-logo-pulse 1.5s ease-in-out infinite;
+          .ocm-wordmark {
+            display: inline-flex;
+            align-items: baseline;
+            gap: 0.3em;
+            font-family: 'Whitney', 'Segoe UI', system-ui, sans-serif;
+            font-size: 44px;
+            font-weight: 900;
+            letter-spacing: -0.01em;
+            white-space: nowrap;
+            line-height: 1;
+            animation:
+              ocm-wordmark-popin 2.5s cubic-bezier(0.34, 1.56, 0.64, 1) both,
+              ocm-wordmark-breathe 5s ease-in-out 2.5s infinite;
+          }
+
+          .ocm-wordmark__open {
+            color: #ef4444;
+          }
+
+          .ocm-wordmark__machines {
+            color: #2dd4bf;
           }
         }
       }
@@ -95,14 +115,28 @@
     }
   }
 
-  @keyframes kernel-logo-pulse {
-    0%,
+  @keyframes ocm-wordmark-popin {
+    0% {
+      transform: scale(0.05);
+      opacity: 0;
+    }
+    70% {
+      transform: scale(1.06);
+      opacity: 1;
+    }
     100% {
-      transform: scale(0.85);
-      opacity: 0.7;
+      transform: scale(1);
+      opacity: 1;
+    }
+  }
+
+  @keyframes ocm-wordmark-breathe {
+    0%, 100% {
+      transform: scale(0.98);
+      opacity: 0.85;
     }
     50% {
-      transform: scale(1);
+      transform: scale(1.02);
       opacity: 1;
     }
   }
