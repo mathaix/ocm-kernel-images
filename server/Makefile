@@ -2,7 +2,6 @@ SHELL := /bin/bash
 .PHONY: oapi-generate build dev test clean
 
 BIN_DIR ?= $(CURDIR)/bin
-OAPI_CODEGEN ?= $(BIN_DIR)/oapi-codegen
 RECORDING_DIR ?= $(CURDIR)/recordings
 
 $(BIN_DIR):
@@ -11,19 +10,16 @@ $(BIN_DIR):
 $(RECORDING_DIR):
 	mkdir -p $(RECORDING_DIR)
 
-$(OAPI_CODEGEN): | $(BIN_DIR)
-	GOBIN=$(BIN_DIR) go install github.com/oapi-codegen/oapi-codegen/v2/cmd/oapi-codegen@latest
-
 # Generate Go code from the OpenAPI spec
 # 1. Convert 3.1 → 3.0 since oapi-codegen doesn't support 3.1 yet (https://github.com/oapi-codegen/oapi-codegen/issues/373)
-# 2. Run oapi-codegen with our config
+# 2. Run oapi-codegen with our config (version pinned via go.mod tool directive)
 # 3. go mod tidy to pull deps
-oapi-generate: $(OAPI_CODEGEN)
+oapi-generate:
 	pnpm i -g @apiture/openapi-down-convert
-	openapi-down-convert --input openapi.yaml --output openapi-3.0.yaml
-	$(OAPI_CODEGEN) -config ./oapi-codegen.yaml ./openapi-3.0.yaml
+	openapi-down-convert --input openapi.yaml --output openapi-3.0.yaml --allOf
+	go tool oapi-codegen -config ./oapi-codegen.yaml ./openapi-3.0.yaml
 	@echo "Fixing oapi-codegen issue https://github.com/oapi-codegen/oapi-codegen/issues/1764..."
-	go run ./scripts/oapi/patch_sse_methods -file ./lib/oapi/oapi.go -expected-replacements 3
+	go run ./scripts/oapi/patch_sse_methods -file ./lib/oapi/oapi.go -expected-replacements 4
 	go fmt ./lib/oapi/oapi.go
 	go mod tidy
 
@@ -40,7 +36,7 @@ test:
 	@echo ""
 	@echo "=== Running e2e tests (testcontainers — this may take a few minutes) ==="
 	@echo ""
-	go test -v -race ./e2e/
+	go test -v -race -timeout 120m ./e2e/
 
 clean:
 	@rm -rf $(BIN_DIR)

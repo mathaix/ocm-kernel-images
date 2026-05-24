@@ -12,7 +12,8 @@ import (
 	"syscall"
 	"time"
 
-	"github.com/onkernel/kernel-images/server/lib/chromiumflags"
+	"github.com/kernel/kernel-images/server/lib/chromiumflags"
+	"github.com/kernel/kernel-images/server/lib/x11"
 )
 
 func main() {
@@ -41,6 +42,24 @@ func main() {
 
 	// Wait for devtools port to be available (handles SIGKILL socket cleanup delay)
 	waitForPort(internalPort, 5*time.Second)
+
+	// Wait for the X server. The wrapper starts chromium in parallel with
+	// xorg/xvfb, so the display socket may not be ready yet — without this
+	// gate chromium would fail on connect and supervisord would restart us.
+	if d := x11.WaitForDisplay(":1", 20*time.Second); d >= 20*time.Second {
+		fmt.Fprintf(os.Stderr, "warning: X display :1 not responsive after %s\n", d)
+	}
+
+	// Headful: wait for mutter to register before exec'ing chromium. If
+	// chromium maps its window with no WM present, the CSD hint it sends has
+	// no listener; mutter starts later, reparents the existing window, and
+	// applies default SSD — i.e., the titlebar with the close X. Headless
+	// has no WM, so skip.
+	if !*headless {
+		if d := x11.WaitForMutter(20 * time.Second); d >= 20*time.Second {
+			fmt.Fprintf(os.Stderr, "warning: mutter not registered after %s\n", d)
+		}
+	}
 
 	baseFlags := os.Getenv("CHROMIUM_FLAGS")
 	runtimeTokens, err := chromiumflags.ReadOptionalFlagFile(*runtimeFlagsPath)
@@ -125,12 +144,13 @@ func execLookPath(file string) (string, error) {
 	return exec.LookPath(file)
 }
 
-// waitForPort waits until the given port is available for binding on both IPv4 and IPv6.
+// waitForPort waits until the given port is available for binding on IPv4.
 // This handles the delay after SIGKILL before the kernel releases the socket.
 // We disable SO_REUSEADDR to get an accurate check matching chromium's bind behavior.
+// Only IPv4 is checked because IPv6 is disabled at the kernel level in the VM.
 func waitForPort(port string, timeout time.Duration) {
 	deadline := time.Now().Add(timeout)
-	addrs := []string{"127.0.0.1:" + port, "[::1]:" + port}
+	addrs := []string{"127.0.0.1:" + port}
 
 	// ListenConfig with Control to disable SO_REUSEADDR for accurate port availability check
 	lc := &net.ListenConfig{
@@ -167,7 +187,7 @@ func waitForPort(port string, timeout time.Duration) {
 }
 
 // killExistingChromium kills any existing chromium browser processes and waits for them to die.
-// This ensures a clean restart where the new process can bind to both IPv4 and IPv6.
+// This ensures a clean restart where the new process can bind to IPv4.
 // Note: We use -x for exact match to avoid killing chromium-launcher itself.
 func killExistingChromium() {
 	// Kill chromium processes by exact name match.

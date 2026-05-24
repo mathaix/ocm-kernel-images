@@ -3,73 +3,53 @@ package events
 import (
 	"encoding/json"
 	"log/slog"
+
+	oapi "github.com/kernel/kernel-images/server/lib/oapi"
 )
 
 // maxS2RecordBytes is the maximum record size for the S2 event pipeline (1 MB).
 const maxS2RecordBytes = 1_000_000
 
-// EventCategory determines type of logging
-type EventCategory string
-
 const (
-	CategoryConsole     EventCategory = "console"
-	CategoryNetwork     EventCategory = "network"
-	CategoryPage        EventCategory = "page"
-	CategoryInteraction EventCategory = "interaction"
-	CategoryLiveview    EventCategory = "liveview"
-	CategoryCaptcha     EventCategory = "captcha"
-	CategorySystem      EventCategory = "system"
+	Console     = oapi.TelemetryEventCategory("console")
+	Network     = oapi.TelemetryEventCategory("network")
+	Page        = oapi.TelemetryEventCategory("page")
+	Interaction = oapi.TelemetryEventCategory("interaction")
+	Api         = oapi.TelemetryEventCategory("api")
+	System      = oapi.TelemetryEventCategory("system")
 )
 
-type SourceKind string
-
-const (
-	KindCDP          SourceKind = "cdp"
-	KindKernelAPI    SourceKind = "kernel_api"
-	KindExtension    SourceKind = "extension"
-	KindLocalProcess SourceKind = "local_process"
-)
-
-// Source captures provenance: which producer emitted the event and any
-// producer-specific context (e.g. CDP target/session/frame IDs).
-type Source struct {
-	Kind     SourceKind        `json:"kind"`
-	Event    string            `json:"event,omitempty"`
-	Metadata map[string]string `json:"metadata,omitempty"`
+// AllCategories is the canonical list of all configurable event categories.
+// System events are always captured regardless of telemetry config.
+var AllCategories = []oapi.TelemetryEventCategory{
+	Console,
+	Network,
+	Page,
+	Interaction,
+	Api,
+	System,
 }
 
-type DetailLevel string
-
-const (
-	DetailMinimal  DetailLevel = "minimal"
-	DetailStandard DetailLevel = "standard"
-	DetailVerbose  DetailLevel = "verbose"
-	DetailRaw      DetailLevel = "raw"
-)
-
 // Event is the portable event schema. It contains only producer-emitted content;
-// pipeline metadata (seq, capture session) lives on the Envelope.
+// pipeline metadata (seq) lives on the Envelope.
 type Event struct {
-	Ts          int64           `json:"ts"` // Unix microseconds (µs since epoch)
-	Type        string          `json:"type"`
-	Category    EventCategory   `json:"category"`
-	Source      Source          `json:"source"`
-	DetailLevel DetailLevel     `json:"detail_level"`
-	URL         string          `json:"url,omitempty"`
-	Data        json.RawMessage `json:"data,omitempty"`
-	Truncated   bool            `json:"truncated,omitempty"`
+	Ts        int64                       `json:"ts"` // Unix microseconds (µs since epoch)
+	Type      string                      `json:"type"`
+	Category  oapi.TelemetryEventCategory `json:"category"`
+	Source    oapi.BrowserEventSource     `json:"source"`
+	Data      json.RawMessage             `json:"data,omitempty"`
+	Truncated bool                        `json:"truncated,omitempty"`
 }
 
 // Envelope wraps an Event with pipeline-assigned metadata.
 type Envelope struct {
-	CaptureSessionID string `json:"capture_session_id"`
-	Seq              uint64 `json:"seq"`
-	Event            Event  `json:"event"`
+	Seq   uint64 `json:"seq"`
+	Event Event  `json:"event"`
 }
 
 // truncateIfNeeded marshals env and returns the (possibly truncated) envelope.
 // If the envelope still exceeds maxS2RecordBytes after nulling data (e.g. huge
-// url or source.metadata), it is returned as-is — callers must handle nil data.
+// source.metadata), it is returned as-is, callers must handle nil data.
 func truncateIfNeeded(env Envelope) (Envelope, []byte) {
 	data, err := json.Marshal(env)
 	if err != nil {

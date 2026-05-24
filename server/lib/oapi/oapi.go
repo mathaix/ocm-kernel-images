@@ -26,6 +26,636 @@ import (
 	openapi_types "github.com/oapi-codegen/runtime/types"
 )
 
+// Defines values for BrowserApiCallEventType.
+const (
+	ApiCall BrowserApiCallEventType = "api_call"
+)
+
+// Valid indicates whether the value is a known member of the BrowserApiCallEventType enum.
+func (e BrowserApiCallEventType) Valid() bool {
+	switch e {
+	case ApiCall:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCaptchaSolveResultEventType.
+const (
+	CaptchaSolveResult BrowserCaptchaSolveResultEventType = "captcha_solve_result"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCaptchaSolveResultEventType enum.
+func (e BrowserCaptchaSolveResultEventType) Valid() bool {
+	switch e {
+	case CaptchaSolveResult:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCaptchaSolveResultEventDataCaptchaType.
+const (
+	BrowserCaptchaSolveResultEventDataCaptchaTypeGeetest     BrowserCaptchaSolveResultEventDataCaptchaType = "geetest"
+	BrowserCaptchaSolveResultEventDataCaptchaTypeHcaptcha    BrowserCaptchaSolveResultEventDataCaptchaType = "hcaptcha"
+	BrowserCaptchaSolveResultEventDataCaptchaTypeOther       BrowserCaptchaSolveResultEventDataCaptchaType = "other"
+	BrowserCaptchaSolveResultEventDataCaptchaTypeRecaptchaV2 BrowserCaptchaSolveResultEventDataCaptchaType = "recaptcha_v2"
+	BrowserCaptchaSolveResultEventDataCaptchaTypeRecaptchaV3 BrowserCaptchaSolveResultEventDataCaptchaType = "recaptcha_v3"
+	BrowserCaptchaSolveResultEventDataCaptchaTypeTurnstile   BrowserCaptchaSolveResultEventDataCaptchaType = "turnstile"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCaptchaSolveResultEventDataCaptchaType enum.
+func (e BrowserCaptchaSolveResultEventDataCaptchaType) Valid() bool {
+	switch e {
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeGeetest:
+		return true
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeHcaptcha:
+		return true
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeOther:
+		return true
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeRecaptchaV2:
+		return true
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeRecaptchaV3:
+		return true
+	case BrowserCaptchaSolveResultEventDataCaptchaTypeTurnstile:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCaptchaSolveResultEventDataStatus.
+const (
+	Abandoned BrowserCaptchaSolveResultEventDataStatus = "abandoned"
+	Failure   BrowserCaptchaSolveResultEventDataStatus = "failure"
+	Success   BrowserCaptchaSolveResultEventDataStatus = "success"
+	Timeout   BrowserCaptchaSolveResultEventDataStatus = "timeout"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCaptchaSolveResultEventDataStatus enum.
+func (e BrowserCaptchaSolveResultEventDataStatus) Valid() bool {
+	switch e {
+	case Abandoned:
+		return true
+	case Failure:
+		return true
+	case Success:
+		return true
+	case Timeout:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCdpConnectEventType.
+const (
+	CdpConnect BrowserCdpConnectEventType = "cdp_connect"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCdpConnectEventType enum.
+func (e BrowserCdpConnectEventType) Valid() bool {
+	switch e {
+	case CdpConnect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCdpDisconnectEventType.
+const (
+	CdpDisconnect BrowserCdpDisconnectEventType = "cdp_disconnect"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCdpDisconnectEventType enum.
+func (e BrowserCdpDisconnectEventType) Valid() bool {
+	switch e {
+	case CdpDisconnect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserCdpDisconnectEventDataReason.
+const (
+	ClientClose      BrowserCdpDisconnectEventDataReason = "client_close"
+	ContextCancelled BrowserCdpDisconnectEventDataReason = "context_cancelled"
+	UpstreamChanged  BrowserCdpDisconnectEventDataReason = "upstream_changed"
+	UpstreamError    BrowserCdpDisconnectEventDataReason = "upstream_error"
+)
+
+// Valid indicates whether the value is a known member of the BrowserCdpDisconnectEventDataReason enum.
+func (e BrowserCdpDisconnectEventDataReason) Valid() bool {
+	switch e {
+	case ClientClose:
+		return true
+	case ContextCancelled:
+		return true
+	case UpstreamChanged:
+		return true
+	case UpstreamError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserConsoleErrorEventType.
+const (
+	ConsoleError BrowserConsoleErrorEventType = "console_error"
+)
+
+// Valid indicates whether the value is a known member of the BrowserConsoleErrorEventType enum.
+func (e BrowserConsoleErrorEventType) Valid() bool {
+	switch e {
+	case ConsoleError:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserConsoleLogEventType.
+const (
+	ConsoleLog BrowserConsoleLogEventType = "console_log"
+)
+
+// Valid indicates whether the value is a known member of the BrowserConsoleLogEventType enum.
+func (e BrowserConsoleLogEventType) Valid() bool {
+	switch e {
+	case ConsoleLog:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserEventSourceKind.
+const (
+	Cdp          BrowserEventSourceKind = "cdp"
+	Extension    BrowserEventSourceKind = "extension"
+	KernelApi    BrowserEventSourceKind = "kernel_api"
+	LocalProcess BrowserEventSourceKind = "local_process"
+)
+
+// Valid indicates whether the value is a known member of the BrowserEventSourceKind enum.
+func (e BrowserEventSourceKind) Valid() bool {
+	switch e {
+	case Cdp:
+		return true
+	case Extension:
+		return true
+	case KernelApi:
+		return true
+	case LocalProcess:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserInteractionClickEventType.
+const (
+	InteractionClick BrowserInteractionClickEventType = "interaction_click"
+)
+
+// Valid indicates whether the value is a known member of the BrowserInteractionClickEventType enum.
+func (e BrowserInteractionClickEventType) Valid() bool {
+	switch e {
+	case InteractionClick:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserInteractionKeyEventType.
+const (
+	InteractionKey BrowserInteractionKeyEventType = "interaction_key"
+)
+
+// Valid indicates whether the value is a known member of the BrowserInteractionKeyEventType enum.
+func (e BrowserInteractionKeyEventType) Valid() bool {
+	switch e {
+	case InteractionKey:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserInteractionScrollSettledEventType.
+const (
+	InteractionScrollSettled BrowserInteractionScrollSettledEventType = "interaction_scroll_settled"
+)
+
+// Valid indicates whether the value is a known member of the BrowserInteractionScrollSettledEventType enum.
+func (e BrowserInteractionScrollSettledEventType) Valid() bool {
+	switch e {
+	case InteractionScrollSettled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserLiveViewConnectEventType.
+const (
+	LiveViewConnect BrowserLiveViewConnectEventType = "live_view_connect"
+)
+
+// Valid indicates whether the value is a known member of the BrowserLiveViewConnectEventType enum.
+func (e BrowserLiveViewConnectEventType) Valid() bool {
+	switch e {
+	case LiveViewConnect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserLiveViewDisconnectEventType.
+const (
+	LiveViewDisconnect BrowserLiveViewDisconnectEventType = "live_view_disconnect"
+)
+
+// Valid indicates whether the value is a known member of the BrowserLiveViewDisconnectEventType enum.
+func (e BrowserLiveViewDisconnectEventType) Valid() bool {
+	switch e {
+	case LiveViewDisconnect:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorDisconnectedEventType.
+const (
+	MonitorDisconnected BrowserMonitorDisconnectedEventType = "monitor_disconnected"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorDisconnectedEventType enum.
+func (e BrowserMonitorDisconnectedEventType) Valid() bool {
+	switch e {
+	case MonitorDisconnected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorDisconnectedEventDataReason.
+const (
+	ChromeRestarted BrowserMonitorDisconnectedEventDataReason = "chrome_restarted"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorDisconnectedEventDataReason enum.
+func (e BrowserMonitorDisconnectedEventDataReason) Valid() bool {
+	switch e {
+	case ChromeRestarted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorInitFailedEventType.
+const (
+	MonitorInitFailed BrowserMonitorInitFailedEventType = "monitor_init_failed"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorInitFailedEventType enum.
+func (e BrowserMonitorInitFailedEventType) Valid() bool {
+	switch e {
+	case MonitorInitFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorReconnectFailedEventType.
+const (
+	MonitorReconnectFailed BrowserMonitorReconnectFailedEventType = "monitor_reconnect_failed"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorReconnectFailedEventType enum.
+func (e BrowserMonitorReconnectFailedEventType) Valid() bool {
+	switch e {
+	case MonitorReconnectFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorReconnectFailedEventDataReason.
+const (
+	ReconnectExhausted BrowserMonitorReconnectFailedEventDataReason = "reconnect_exhausted"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorReconnectFailedEventDataReason enum.
+func (e BrowserMonitorReconnectFailedEventDataReason) Valid() bool {
+	switch e {
+	case ReconnectExhausted:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorReconnectedEventType.
+const (
+	MonitorReconnected BrowserMonitorReconnectedEventType = "monitor_reconnected"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorReconnectedEventType enum.
+func (e BrowserMonitorReconnectedEventType) Valid() bool {
+	switch e {
+	case MonitorReconnected:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserMonitorScreenshotEventType.
+const (
+	MonitorScreenshot BrowserMonitorScreenshotEventType = "monitor_screenshot"
+)
+
+// Valid indicates whether the value is a known member of the BrowserMonitorScreenshotEventType enum.
+func (e BrowserMonitorScreenshotEventType) Valid() bool {
+	switch e {
+	case MonitorScreenshot:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserNetworkIdleEventType.
+const (
+	NetworkIdle BrowserNetworkIdleEventType = "network_idle"
+)
+
+// Valid indicates whether the value is a known member of the BrowserNetworkIdleEventType enum.
+func (e BrowserNetworkIdleEventType) Valid() bool {
+	switch e {
+	case NetworkIdle:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserNetworkLoadingFailedEventType.
+const (
+	NetworkLoadingFailed BrowserNetworkLoadingFailedEventType = "network_loading_failed"
+)
+
+// Valid indicates whether the value is a known member of the BrowserNetworkLoadingFailedEventType enum.
+func (e BrowserNetworkLoadingFailedEventType) Valid() bool {
+	switch e {
+	case NetworkLoadingFailed:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserNetworkRequestEventType.
+const (
+	NetworkRequest BrowserNetworkRequestEventType = "network_request"
+)
+
+// Valid indicates whether the value is a known member of the BrowserNetworkRequestEventType enum.
+func (e BrowserNetworkRequestEventType) Valid() bool {
+	switch e {
+	case NetworkRequest:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserNetworkResponseEventType.
+const (
+	NetworkResponse BrowserNetworkResponseEventType = "network_response"
+)
+
+// Valid indicates whether the value is a known member of the BrowserNetworkResponseEventType enum.
+func (e BrowserNetworkResponseEventType) Valid() bool {
+	switch e {
+	case NetworkResponse:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageDomContentLoadedEventType.
+const (
+	PageDomContentLoaded BrowserPageDomContentLoadedEventType = "page_dom_content_loaded"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageDomContentLoadedEventType enum.
+func (e BrowserPageDomContentLoadedEventType) Valid() bool {
+	switch e {
+	case PageDomContentLoaded:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageLayoutSettledEventType.
+const (
+	PageLayoutSettled BrowserPageLayoutSettledEventType = "page_layout_settled"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageLayoutSettledEventType enum.
+func (e BrowserPageLayoutSettledEventType) Valid() bool {
+	switch e {
+	case PageLayoutSettled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageLayoutShiftEventType.
+const (
+	PageLayoutShift BrowserPageLayoutShiftEventType = "page_layout_shift"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageLayoutShiftEventType enum.
+func (e BrowserPageLayoutShiftEventType) Valid() bool {
+	switch e {
+	case PageLayoutShift:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageLcpEventType.
+const (
+	PageLcp BrowserPageLcpEventType = "page_lcp"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageLcpEventType enum.
+func (e BrowserPageLcpEventType) Valid() bool {
+	switch e {
+	case PageLcp:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageLoadEventType.
+const (
+	PageLoad BrowserPageLoadEventType = "page_load"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageLoadEventType enum.
+func (e BrowserPageLoadEventType) Valid() bool {
+	switch e {
+	case PageLoad:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageNavigationEventType.
+const (
+	PageNavigation BrowserPageNavigationEventType = "page_navigation"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageNavigationEventType enum.
+func (e BrowserPageNavigationEventType) Valid() bool {
+	switch e {
+	case PageNavigation:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageNavigationSettledEventType.
+const (
+	PageNavigationSettled BrowserPageNavigationSettledEventType = "page_navigation_settled"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageNavigationSettledEventType enum.
+func (e BrowserPageNavigationSettledEventType) Valid() bool {
+	switch e {
+	case PageNavigationSettled:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserPageTabOpenedEventType.
+const (
+	PageTabOpened BrowserPageTabOpenedEventType = "page_tab_opened"
+)
+
+// Valid indicates whether the value is a known member of the BrowserPageTabOpenedEventType enum.
+func (e BrowserPageTabOpenedEventType) Valid() bool {
+	switch e {
+	case PageTabOpened:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for BrowserTargetType.
+const (
+	BrowserTargetTypeBackgroundPage BrowserTargetType = "background_page"
+	BrowserTargetTypeOther          BrowserTargetType = "other"
+	BrowserTargetTypePage           BrowserTargetType = "page"
+	BrowserTargetTypeServiceWorker  BrowserTargetType = "service_worker"
+	BrowserTargetTypeSharedWorker   BrowserTargetType = "shared_worker"
+)
+
+// Valid indicates whether the value is a known member of the BrowserTargetType enum.
+func (e BrowserTargetType) Valid() bool {
+	switch e {
+	case BrowserTargetTypeBackgroundPage:
+		return true
+	case BrowserTargetTypeOther:
+		return true
+	case BrowserTargetTypePage:
+		return true
+	case BrowserTargetTypeServiceWorker:
+		return true
+	case BrowserTargetTypeSharedWorker:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChromiumConfigureErrorPhase.
+const (
+	ConfigurePhase ChromiumConfigureErrorPhase = "configure_phase"
+	NavigatePhase  ChromiumConfigureErrorPhase = "navigate_phase"
+)
+
+// Valid indicates whether the value is a known member of the ChromiumConfigureErrorPhase enum.
+func (e ChromiumConfigureErrorPhase) Valid() bool {
+	switch e {
+	case ConfigurePhase:
+		return true
+	case NavigatePhase:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for ChromiumConfigureErrorStep.
+const (
+	ChromePolicies ChromiumConfigureErrorStep = "chrome_policies"
+	ChromiumFlags  ChromiumConfigureErrorStep = "chromium_flags"
+	Display        ChromiumConfigureErrorStep = "display"
+	Extensions     ChromiumConfigureErrorStep = "extensions"
+	Profile        ChromiumConfigureErrorStep = "profile"
+	StartChromium  ChromiumConfigureErrorStep = "start_chromium"
+	StopChromium   ChromiumConfigureErrorStep = "stop_chromium"
+)
+
+// Valid indicates whether the value is a known member of the ChromiumConfigureErrorStep enum.
+func (e ChromiumConfigureErrorStep) Valid() bool {
+	switch e {
+	case ChromePolicies:
+		return true
+	case ChromiumFlags:
+		return true
+	case Display:
+		return true
+	case Extensions:
+		return true
+	case Profile:
+		return true
+	case StartChromium:
+		return true
+	case StopChromium:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for ClickMouseRequestButton.
 const (
 	ClickMouseRequestButtonBack    ClickMouseRequestButton = "back"
@@ -254,6 +884,66 @@ func (e ProcessStreamEventStream) Valid() bool {
 	}
 }
 
+// Defines values for PublishEventRequestCategory.
+const (
+	PublishEventRequestCategoryApi         PublishEventRequestCategory = "api"
+	PublishEventRequestCategoryConsole     PublishEventRequestCategory = "console"
+	PublishEventRequestCategoryInteraction PublishEventRequestCategory = "interaction"
+	PublishEventRequestCategoryNetwork     PublishEventRequestCategory = "network"
+	PublishEventRequestCategoryPage        PublishEventRequestCategory = "page"
+	PublishEventRequestCategorySystem      PublishEventRequestCategory = "system"
+)
+
+// Valid indicates whether the value is a known member of the PublishEventRequestCategory enum.
+func (e PublishEventRequestCategory) Valid() bool {
+	switch e {
+	case PublishEventRequestCategoryApi:
+		return true
+	case PublishEventRequestCategoryConsole:
+		return true
+	case PublishEventRequestCategoryInteraction:
+		return true
+	case PublishEventRequestCategoryNetwork:
+		return true
+	case PublishEventRequestCategoryPage:
+		return true
+	case PublishEventRequestCategorySystem:
+		return true
+	default:
+		return false
+	}
+}
+
+// Defines values for TelemetryEventCategory.
+const (
+	TelemetryEventCategoryApi         TelemetryEventCategory = "api"
+	TelemetryEventCategoryConsole     TelemetryEventCategory = "console"
+	TelemetryEventCategoryInteraction TelemetryEventCategory = "interaction"
+	TelemetryEventCategoryNetwork     TelemetryEventCategory = "network"
+	TelemetryEventCategoryPage        TelemetryEventCategory = "page"
+	TelemetryEventCategorySystem      TelemetryEventCategory = "system"
+)
+
+// Valid indicates whether the value is a known member of the TelemetryEventCategory enum.
+func (e TelemetryEventCategory) Valid() bool {
+	switch e {
+	case TelemetryEventCategoryApi:
+		return true
+	case TelemetryEventCategoryConsole:
+		return true
+	case TelemetryEventCategoryInteraction:
+		return true
+	case TelemetryEventCategoryNetwork:
+		return true
+	case TelemetryEventCategoryPage:
+		return true
+	case TelemetryEventCategorySystem:
+		return true
+	default:
+		return false
+	}
+}
+
 // Defines values for DownloadDirZstdParamsCompressionLevel.
 const (
 	Best    DownloadDirZstdParamsCompressionLevel = "best"
@@ -301,6 +991,1262 @@ type BatchComputerActionRequest struct {
 	// Actions Ordered list of actions to execute. Execution stops on the first error.
 	Actions []ComputerAction `json:"actions"`
 }
+
+// BrowserApiCallEvent An HTTP call handled by the kernel-images-api server.
+type BrowserApiCallEvent struct {
+	// Data Per-call payload for `api_call` events.
+	Data *BrowserApiCallEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                   `json:"ts"`
+	Type BrowserApiCallEventType `json:"type"`
+}
+
+// BrowserApiCallEventType defines model for BrowserApiCallEvent.Type.
+type BrowserApiCallEventType string
+
+// BrowserApiCallEventData Per-call payload for `api_call` events.
+type BrowserApiCallEventData struct {
+	// DurationMs Wall-clock duration of the handler in milliseconds.
+	DurationMs float32 `json:"duration_ms"`
+
+	// OperationId OpenAPI operationId of the matched route (e.g. `processExec`, `takeScreenshot`).
+	OperationId string `json:"operation_id"`
+
+	// RequestId Per-request identifier from the kernel-images-api request middleware.
+	RequestId string `json:"request_id"`
+
+	// Status HTTP response status code.
+	Status int `json:"status"`
+}
+
+// BrowserCallStack CDP Runtime.StackTrace representing the JavaScript call stack at the time of an event. Fields use CDP naming conventions rather than snake_case to match the Chrome DevTools Protocol wire format.
+type BrowserCallStack struct {
+	// CallFrames Ordered list of call frames, outermost first.
+	CallFrames []struct {
+		// ColumnNumber Zero-based column number within the line.
+		ColumnNumber int `json:"columnNumber"`
+
+		// FunctionName JavaScript function name, or empty string for anonymous functions.
+		FunctionName string `json:"functionName"`
+
+		// LineNumber Zero-based line number within the script.
+		LineNumber int `json:"lineNumber"`
+
+		// ScriptId CDP script identifier.
+		ScriptId string `json:"scriptId"`
+
+		// Url URL or name of the script file.
+		Url string `json:"url"`
+	} `json:"callFrames"`
+
+	// Description Optional label for the stack trace (e.g. async cause).
+	Description *string `json:"description,omitempty"`
+
+	// Parent Parent stack trace for async stacks.
+	Parent *BrowserCallStack `json:"parent,omitempty"`
+}
+
+// BrowserCaptchaSolveResultEvent A captcha solve attempt reached a terminal outcome.
+type BrowserCaptchaSolveResultEvent struct {
+	// Data Per-attempt payload for `captcha_solve_result` events.
+	Data *BrowserCaptchaSolveResultEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                              `json:"ts"`
+	Type BrowserCaptchaSolveResultEventType `json:"type"`
+}
+
+// BrowserCaptchaSolveResultEventType defines model for BrowserCaptchaSolveResultEvent.Type.
+type BrowserCaptchaSolveResultEventType string
+
+// BrowserCaptchaSolveResultEventData Per-attempt payload for `captcha_solve_result` events.
+type BrowserCaptchaSolveResultEventData struct {
+	// CaptchaType Captcha vendor family. Producers normalize provider-specific task names into this set: enterprise variants of recaptcha collapse into their version bucket (v2 / v3), and anything not covered (e.g. DataDome, MtCaptcha, plain OCR) is reported as `other`.
+	CaptchaType BrowserCaptchaSolveResultEventDataCaptchaType `json:"captcha_type"`
+
+	// DurationMs Wall-clock duration from solve start to terminal outcome.
+	DurationMs float32 `json:"duration_ms"`
+
+	// ErrorCode Solver-specific error code on failure (e.g. `ERROR_CAPTCHA_UNSOLVABLE`). Absent on success.
+	ErrorCode *string `json:"error_code,omitempty"`
+
+	// Status Terminal outcome. `success`: solver returned a usable solution. `failure`: solver returned an error (see `error_code`). `timeout`: solver did not return within the caller's wait budget. `abandoned`: caller cancelled or the page navigated away mid-solve.
+	Status BrowserCaptchaSolveResultEventDataStatus `json:"status"`
+
+	// TaskId Solver-assigned identifier. Opaque, useful for support cross-references.
+	TaskId *string `json:"task_id,omitempty"`
+
+	// WebsiteHost Host of the page where the captcha was solved.
+	WebsiteHost *string `json:"website_host,omitempty"`
+
+	// WebsitePath Path of the page where the captcha was solved. Query string excluded.
+	WebsitePath *string `json:"website_path,omitempty"`
+}
+
+// BrowserCaptchaSolveResultEventDataCaptchaType Captcha vendor family. Producers normalize provider-specific task names into this set: enterprise variants of recaptcha collapse into their version bucket (v2 / v3), and anything not covered (e.g. DataDome, MtCaptcha, plain OCR) is reported as `other`.
+type BrowserCaptchaSolveResultEventDataCaptchaType string
+
+// BrowserCaptchaSolveResultEventDataStatus Terminal outcome. `success`: solver returned a usable solution. `failure`: solver returned an error (see `error_code`). `timeout`: solver did not return within the caller's wait budget. `abandoned`: caller cancelled or the page navigated away mid-solve.
+type BrowserCaptchaSolveResultEventDataStatus string
+
+// BrowserCdpConnectEvent An external client (e.g. customer SDK, Playwright, Puppeteer) connected to the CDP WebSocket proxy on this VM.
+type BrowserCdpConnectEvent struct {
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                      `json:"ts"`
+	Type BrowserCdpConnectEventType `json:"type"`
+}
+
+// BrowserCdpConnectEventType defines model for BrowserCdpConnectEvent.Type.
+type BrowserCdpConnectEventType string
+
+// BrowserCdpDisconnectEvent An external client disconnected from the CDP WebSocket proxy on this VM. Pair with the immediately preceding `cdp_connect` on the same stream.
+type BrowserCdpDisconnectEvent struct {
+	// Data Per-disconnect payload for `cdp_disconnect` events.
+	Data *BrowserCdpDisconnectEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                         `json:"ts"`
+	Type BrowserCdpDisconnectEventType `json:"type"`
+}
+
+// BrowserCdpDisconnectEventType defines model for BrowserCdpDisconnectEvent.Type.
+type BrowserCdpDisconnectEventType string
+
+// BrowserCdpDisconnectEventData Per-disconnect payload for `cdp_disconnect` events.
+type BrowserCdpDisconnectEventData struct {
+	// DurationMs Wall-clock duration of the connection in milliseconds.
+	DurationMs float32 `json:"duration_ms"`
+
+	// MessageCount Number of CDP messages relayed across the connection in either direction.
+	MessageCount int `json:"message_count"`
+
+	// Reason Why the connection ended. `client_close`: the client initiated the close. `upstream_changed`: Chromium restarted mid-session and the proxy tore down so the client could reconnect against the new upstream. `upstream_error`: upstream dial or message pump errored. `context_cancelled`: the request context was cancelled (typically server shutdown).
+	Reason BrowserCdpDisconnectEventDataReason `json:"reason"`
+}
+
+// BrowserCdpDisconnectEventDataReason Why the connection ended. `client_close`: the client initiated the close. `upstream_changed`: Chromium restarted mid-session and the proxy tore down so the client could reconnect against the new upstream. `upstream_error`: upstream dial or message pump errored. `context_cancelled`: the request context was cancelled (typically server shutdown).
+type BrowserCdpDisconnectEventDataReason string
+
+// BrowserConsoleErrorEvent A browser console error or uncaught JavaScript exception event. Emitted from two distinct CDP sources with different data shapes. Runtime.consoleAPICalled (console.error calls) produces level, text, args, and stack_trace. Runtime.exceptionThrown (uncaught exceptions) produces text, line, column, source_url, and stack_trace. Fields not applicable to the source are absent.
+type BrowserConsoleErrorEvent struct {
+	Data *BrowserConsoleErrorEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                        `json:"ts"`
+	Type BrowserConsoleErrorEventType `json:"type"`
+}
+
+// BrowserConsoleErrorEventType defines model for BrowserConsoleErrorEvent.Type.
+type BrowserConsoleErrorEventType string
+
+// BrowserConsoleErrorEventData defines model for BrowserConsoleErrorEventData.
+type BrowserConsoleErrorEventData struct {
+	// Args All console arguments coerced to strings. Present only when sourced from Runtime.consoleAPICalled.
+	Args *[]string `json:"args,omitempty"`
+
+	// Column Column number in the script where the exception was thrown. Present only when sourced from Runtime.exceptionThrown.
+	Column *int `json:"column,omitempty"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// Level CDP console type value, always "error". Present only when sourced from Runtime.consoleAPICalled.
+	Level *string `json:"level,omitempty"`
+
+	// Line Line number in the script where the exception was thrown. Present only when sourced from Runtime.exceptionThrown.
+	Line *int `json:"line,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// SourceUrl URL of the script file that threw the exception. Present only when sourced from Runtime.exceptionThrown.
+	SourceUrl *string `json:"source_url,omitempty"`
+
+	// StackTrace CDP Runtime.StackTrace representing the JavaScript call stack at the time of an event. Fields use CDP naming conventions rather than snake_case to match the Chrome DevTools Protocol wire format.
+	StackTrace *BrowserCallStack `json:"stack_trace,omitempty"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Text Error message text. Present in both source paths.
+	Text string `json:"text"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserConsoleLogEvent A browser console log event (console.log, console.info, console.warn, etc.).
+type BrowserConsoleLogEvent struct {
+	Data *BrowserConsoleLogEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                      `json:"ts"`
+	Type BrowserConsoleLogEventType `json:"type"`
+}
+
+// BrowserConsoleLogEventType defines model for BrowserConsoleLogEvent.Type.
+type BrowserConsoleLogEventType string
+
+// BrowserConsoleLogEventData defines model for BrowserConsoleLogEventData.
+type BrowserConsoleLogEventData struct {
+	// Args All console arguments coerced to strings.
+	Args *[]string `json:"args,omitempty"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// Level CDP Runtime.consoleAPICalled type, passed through unfiltered from Chrome. `error` is routed to console_error events instead; all other CDP console types appear here. See CDP spec for the full enum.
+	Level string `json:"level"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// StackTrace CDP Runtime.StackTrace representing the JavaScript call stack at the time of an event. Fields use CDP naming conventions rather than snake_case to match the Chrome DevTools Protocol wire format.
+	StackTrace *BrowserCallStack `json:"stack_trace,omitempty"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Text First console argument coerced to string.
+	Text string `json:"text"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserEventContext Browser event context stamped by the browser monitor onto all CDP-sourced events. Identifies the target, frame, and navigation epoch in which the event occurred.
+type BrowserEventContext struct {
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserEventSource Provenance metadata identifying which producer emitted the event.
+type BrowserEventSource struct {
+	// Event Producer-specific event name (e.g. `Runtime.consoleAPICalled` for CDP-sourced console events).
+	Event *string `json:"event,omitempty"`
+
+	// Kind Event producer. `cdp`: Chrome DevTools Protocol events from the browser. `kernel_api`: Kernel API server (reserved for server-generated events). `extension`: injected Chrome extension. `local_process`: system process running alongside the browser.
+	Kind BrowserEventSourceKind `json:"kind"`
+
+	// Metadata Producer-specific context (e.g. CDP target/session/frame IDs).
+	Metadata *map[string]string `json:"metadata,omitempty"`
+}
+
+// BrowserEventSourceKind Event producer. `cdp`: Chrome DevTools Protocol events from the browser. `kernel_api`: Kernel API server (reserved for server-generated events). `extension`: injected Chrome extension. `local_process`: system process running alongside the browser.
+type BrowserEventSourceKind string
+
+// BrowserHttpHeaders HTTP headers map forwarded as-is from CDP without normalization. Values are typically strings but may be any JSON type.
+type BrowserHttpHeaders map[string]interface{}
+
+// BrowserInteractionClickEvent A browser user click event captured via injected page script.
+type BrowserInteractionClickEvent struct {
+	Data *BrowserInteractionClickEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                            `json:"ts"`
+	Type BrowserInteractionClickEventType `json:"type"`
+}
+
+// BrowserInteractionClickEventType defines model for BrowserInteractionClickEvent.Type.
+type BrowserInteractionClickEventType string
+
+// BrowserInteractionClickEventData defines model for BrowserInteractionClickEventData.
+type BrowserInteractionClickEventData struct {
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// Selector CSS selector path to the clicked element.
+	Selector string `json:"selector"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// Tag HTML tag name of the clicked element in uppercase (e.g. BUTTON, A, DIV).
+	Tag string `json:"tag"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Text Visible text content of the clicked element, trimmed.
+	Text *string `json:"text,omitempty"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+
+	// X Viewport x-coordinate of the click in CSS pixels.
+	X int `json:"x"`
+
+	// Y Viewport y-coordinate of the click in CSS pixels.
+	Y int `json:"y"`
+}
+
+// BrowserInteractionKeyEvent A browser keyboard event captured via injected page script.
+type BrowserInteractionKeyEvent struct {
+	Data *BrowserInteractionKeyEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                          `json:"ts"`
+	Type BrowserInteractionKeyEventType `json:"type"`
+}
+
+// BrowserInteractionKeyEventType defines model for BrowserInteractionKeyEvent.Type.
+type BrowserInteractionKeyEventType string
+
+// BrowserInteractionKeyEventData defines model for BrowserInteractionKeyEventData.
+type BrowserInteractionKeyEventData struct {
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// Key Key value from the KeyboardEvent (e.g. Enter, Backspace, a).
+	Key string `json:"key"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// Selector CSS selector path to the element that had focus when the key was pressed.
+	Selector string `json:"selector"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// Tag HTML tag name of the focused element in uppercase (e.g. INPUT, TEXTAREA, DIV).
+	Tag string `json:"tag"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserInteractionScrollSettledEvent A browser scroll settled event emitted after scroll position stops changing, captured via injected page script.
+type BrowserInteractionScrollSettledEvent struct {
+	Data *BrowserInteractionScrollSettledEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                                    `json:"ts"`
+	Type BrowserInteractionScrollSettledEventType `json:"type"`
+}
+
+// BrowserInteractionScrollSettledEventType defines model for BrowserInteractionScrollSettledEvent.Type.
+type BrowserInteractionScrollSettledEventType string
+
+// BrowserInteractionScrollSettledEventData defines model for BrowserInteractionScrollSettledEventData.
+type BrowserInteractionScrollSettledEventData struct {
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// FromX Scroll x-position at the start of the scroll gesture in CSS pixels.
+	FromX int `json:"from_x"`
+
+	// FromY Scroll y-position at the start of the scroll gesture in CSS pixels.
+	FromY int `json:"from_y"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetSelector CSS selector path to the scrolled element.
+	TargetSelector string `json:"target_selector"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// ToX Final scroll x-position after the gesture settled in CSS pixels.
+	ToX int `json:"to_x"`
+
+	// ToY Final scroll y-position after the gesture settled in CSS pixels.
+	ToY int `json:"to_y"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserLiveViewConnectEvent A live view client connected to the headful browser's WebRTC server (Neko). Headful only; not emitted for headless images.
+type BrowserLiveViewConnectEvent struct {
+	// Data Per-session payload for `live_view_connect` events.
+	Data *BrowserLiveViewConnectEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                           `json:"ts"`
+	Type BrowserLiveViewConnectEventType `json:"type"`
+}
+
+// BrowserLiveViewConnectEventType defines model for BrowserLiveViewConnectEvent.Type.
+type BrowserLiveViewConnectEventType string
+
+// BrowserLiveViewConnectEventData Per-session payload for `live_view_connect` events.
+type BrowserLiveViewConnectEventData struct {
+	// SessionId Live view session identifier. Stable across reconnects, so a transient network blip can emit two events with the same `session_id`.
+	SessionId string `json:"session_id"`
+}
+
+// BrowserLiveViewDisconnectEvent A live view client disconnected from the headful browser's WebRTC server (Neko). Pair with `live_view_connect` by `session_id`.
+type BrowserLiveViewDisconnectEvent struct {
+	// Data Per-session payload for `live_view_disconnect` events.
+	Data *BrowserLiveViewDisconnectEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                              `json:"ts"`
+	Type BrowserLiveViewDisconnectEventType `json:"type"`
+}
+
+// BrowserLiveViewDisconnectEventType defines model for BrowserLiveViewDisconnectEvent.Type.
+type BrowserLiveViewDisconnectEventType string
+
+// BrowserLiveViewDisconnectEventData Per-session payload for `live_view_disconnect` events.
+type BrowserLiveViewDisconnectEventData struct {
+	// DurationMs Wall-clock duration of the connection in milliseconds.
+	DurationMs float32 `json:"duration_ms"`
+
+	// SessionId Live view session identifier; matches the corresponding `live_view_connect` event.
+	SessionId string `json:"session_id"`
+}
+
+// BrowserMonitorDisconnectedEvent The CDP connection to Chrome was lost. Telemetry events may be dropped until monitor_reconnected arrives. Treat any in-progress computed state (network_idle, page_layout_settled) as unreliable until then.
+type BrowserMonitorDisconnectedEvent struct {
+	Data *BrowserMonitorDisconnectedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                               `json:"ts"`
+	Type BrowserMonitorDisconnectedEventType `json:"type"`
+}
+
+// BrowserMonitorDisconnectedEventType defines model for BrowserMonitorDisconnectedEvent.Type.
+type BrowserMonitorDisconnectedEventType string
+
+// BrowserMonitorDisconnectedEventData defines model for BrowserMonitorDisconnectedEventData.
+type BrowserMonitorDisconnectedEventData struct {
+	// Reason Reason for the disconnection. chrome_restarted: Chrome process restarted.
+	Reason BrowserMonitorDisconnectedEventDataReason `json:"reason"`
+}
+
+// BrowserMonitorDisconnectedEventDataReason Reason for the disconnection. chrome_restarted: Chrome process restarted.
+type BrowserMonitorDisconnectedEventDataReason string
+
+// BrowserMonitorInitFailedEvent The CDP session could not be initialized.
+type BrowserMonitorInitFailedEvent struct {
+	Data *BrowserMonitorInitFailedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                             `json:"ts"`
+	Type BrowserMonitorInitFailedEventType `json:"type"`
+}
+
+// BrowserMonitorInitFailedEventType defines model for BrowserMonitorInitFailedEvent.Type.
+type BrowserMonitorInitFailedEventType string
+
+// BrowserMonitorInitFailedEventData defines model for BrowserMonitorInitFailedEventData.
+type BrowserMonitorInitFailedEventData struct {
+	// Step The CDP method or initialization step that failed (e.g. Target.setAutoAttach).
+	Step string `json:"step"`
+}
+
+// BrowserMonitorReconnectFailedEvent The CDP connection to Chrome could not be re-established after exhausting all reconnection attempts. No further telemetry events will arrive on this session.
+type BrowserMonitorReconnectFailedEvent struct {
+	Data *BrowserMonitorReconnectFailedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                                  `json:"ts"`
+	Type BrowserMonitorReconnectFailedEventType `json:"type"`
+}
+
+// BrowserMonitorReconnectFailedEventType defines model for BrowserMonitorReconnectFailedEvent.Type.
+type BrowserMonitorReconnectFailedEventType string
+
+// BrowserMonitorReconnectFailedEventData defines model for BrowserMonitorReconnectFailedEventData.
+type BrowserMonitorReconnectFailedEventData struct {
+	// Reason Reason for the reconnection failure. reconnect_exhausted: all retry attempts were used up without successfully restoring the CDP connection.
+	Reason BrowserMonitorReconnectFailedEventDataReason `json:"reason"`
+}
+
+// BrowserMonitorReconnectFailedEventDataReason Reason for the reconnection failure. reconnect_exhausted: all retry attempts were used up without successfully restoring the CDP connection.
+type BrowserMonitorReconnectFailedEventDataReason string
+
+// BrowserMonitorReconnectedEvent The CDP connection to Chrome was successfully re-established after a disconnection. Events emitted during the gap are lost. Computed state is reset, so navigation and network tracking restart fresh from this point.
+type BrowserMonitorReconnectedEvent struct {
+	Data *BrowserMonitorReconnectedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                              `json:"ts"`
+	Type BrowserMonitorReconnectedEventType `json:"type"`
+}
+
+// BrowserMonitorReconnectedEventType defines model for BrowserMonitorReconnectedEvent.Type.
+type BrowserMonitorReconnectedEventType string
+
+// BrowserMonitorReconnectedEventData defines model for BrowserMonitorReconnectedEventData.
+type BrowserMonitorReconnectedEventData struct {
+	// ReconnectDurationMs Wall-clock time in milliseconds taken to reconnect after the disconnection.
+	ReconnectDurationMs int64 `json:"reconnect_duration_ms"`
+}
+
+// BrowserMonitorScreenshotEvent A periodic screenshot of the browser viewport.
+type BrowserMonitorScreenshotEvent struct {
+	Data *BrowserMonitorScreenshotEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                             `json:"ts"`
+	Type BrowserMonitorScreenshotEventType `json:"type"`
+}
+
+// BrowserMonitorScreenshotEventType defines model for BrowserMonitorScreenshotEvent.Type.
+type BrowserMonitorScreenshotEventType string
+
+// BrowserMonitorScreenshotEventData defines model for BrowserMonitorScreenshotEventData.
+type BrowserMonitorScreenshotEventData struct {
+	// Png Base64-encoded PNG screenshot of the browser viewport.
+	Png []byte `json:"png"`
+}
+
+// BrowserNetworkIdleEvent A browser network idle event emitted after a 500ms quiet period with no in-flight HTTP requests.
+type BrowserNetworkIdleEvent struct {
+	// Data Browser event context stamped by the browser monitor onto all CDP-sourced events. Identifies the target, frame, and navigation epoch in which the event occurred.
+	Data *BrowserEventContext `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                       `json:"ts"`
+	Type BrowserNetworkIdleEventType `json:"type"`
+}
+
+// BrowserNetworkIdleEventType defines model for BrowserNetworkIdleEvent.Type.
+type BrowserNetworkIdleEventType string
+
+// BrowserNetworkLoadingFailedEvent A browser network loading failed event. If the request was already in flight when CDP attached (no prior `network_request` was emitted for it), `url`, `frame_id`, `loader_id`, and `resource_type` are absent; `BrowserEventContext` is partially populated in that case.
+type BrowserNetworkLoadingFailedEvent struct {
+	Data *BrowserNetworkLoadingFailedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                                `json:"ts"`
+	Type BrowserNetworkLoadingFailedEventType `json:"type"`
+}
+
+// BrowserNetworkLoadingFailedEventType defines model for BrowserNetworkLoadingFailedEvent.Type.
+type BrowserNetworkLoadingFailedEventType string
+
+// BrowserNetworkLoadingFailedEventData defines model for BrowserNetworkLoadingFailedEventData.
+type BrowserNetworkLoadingFailedEventData struct {
+	// Canceled True if the request was canceled by the browser or page script.
+	Canceled bool `json:"canceled"`
+
+	// ErrorText Network error description (e.g. net::ERR_CONNECTION_REFUSED).
+	ErrorText string `json:"error_text"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// RequestId CDP request identifier matching the originating network_request event.
+	RequestId string `json:"request_id"`
+
+	// ResourceType CDP Network.ResourceType for the request, passed through as-is from Chrome. Known values include Document, Fetch, XHR, Script, Stylesheet, Image, Media, Font, TextTrack, EventSource, WebSocket, Manifest, Prefetch, Other, and more.
+	ResourceType *string `json:"resource_type,omitempty"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserNetworkRequestEvent A browser network request sent event.
+type BrowserNetworkRequestEvent struct {
+	Data *BrowserNetworkRequestEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                          `json:"ts"`
+	Type BrowserNetworkRequestEventType `json:"type"`
+}
+
+// BrowserNetworkRequestEventType defines model for BrowserNetworkRequestEvent.Type.
+type BrowserNetworkRequestEventType string
+
+// BrowserNetworkRequestEventData defines model for BrowserNetworkRequestEventData.
+type BrowserNetworkRequestEventData struct {
+	// DocumentUrl URL of the document that initiated the request.
+	DocumentUrl string `json:"document_url"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// Headers Request headers.
+	Headers BrowserHttpHeaders `json:"headers"`
+
+	// InitiatorType CDP Initiator.type indicating what caused the request, passed through as-is from Chrome. Known values include script, parser, preload, and other.
+	InitiatorType string `json:"initiator_type"`
+
+	// IsRedirect True if this request is the result of a redirect.
+	IsRedirect *bool `json:"is_redirect,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// Method HTTP method as sent on the wire (e.g. GET, POST).
+	Method string `json:"method"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// PostData Request body for POST/PUT requests, if available.
+	PostData *string `json:"post_data,omitempty"`
+
+	// RedirectUrl Original URL before the redirect, present when is_redirect is true.
+	RedirectUrl *string `json:"redirect_url,omitempty"`
+
+	// RequestId CDP request identifier, unique within the session.
+	RequestId string `json:"request_id"`
+
+	// ResourceType CDP Network.ResourceType for the request, passed through as-is from Chrome. Known values include Document, Fetch, XHR, Script, Stylesheet, Image, Media, Font, TextTrack, EventSource, WebSocket, Manifest, Prefetch, Other, and more.
+	ResourceType *string `json:"resource_type,omitempty"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserNetworkResponseEvent A browser network response received event. Fired after the response body is fully received, not when headers arrive.
+type BrowserNetworkResponseEvent struct {
+	Data *BrowserNetworkResponseEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                           `json:"ts"`
+	Type BrowserNetworkResponseEventType `json:"type"`
+}
+
+// BrowserNetworkResponseEventType defines model for BrowserNetworkResponseEvent.Type.
+type BrowserNetworkResponseEventType string
+
+// BrowserNetworkResponseEventData defines model for BrowserNetworkResponseEventData.
+type BrowserNetworkResponseEventData struct {
+	// Body Truncated response body, present only for text MIME types.
+	Body *string `json:"body,omitempty"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// Headers Response headers.
+	Headers BrowserHttpHeaders `json:"headers"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// Method HTTP method of the original request.
+	Method string `json:"method"`
+
+	// MimeType MIME type of the response (e.g. text/html, application/json).
+	MimeType *string `json:"mime_type,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// RequestId CDP request identifier matching the originating network_request event.
+	RequestId string `json:"request_id"`
+
+	// ResourceType CDP Network.ResourceType for the request, passed through as-is from Chrome. Known values include Document, Fetch, XHR, Script, Stylesheet, Image, Media, Font, TextTrack, EventSource, WebSocket, Manifest, Prefetch, Other, and more.
+	ResourceType *string `json:"resource_type,omitempty"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// Status HTTP response status code.
+	Status int `json:"status"`
+
+	// StatusText HTTP response status text (e.g. OK, Not Found).
+	StatusText *string `json:"status_text,omitempty"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserPageDomContentLoadedEvent A browser DOMContentLoaded event (CDP Page.domContentEventFired).
+type BrowserPageDomContentLoadedEvent struct {
+	Data *BrowserPageDomContentLoadedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                                `json:"ts"`
+	Type BrowserPageDomContentLoadedEventType `json:"type"`
+}
+
+// BrowserPageDomContentLoadedEventType defines model for BrowserPageDomContentLoadedEvent.Type.
+type BrowserPageDomContentLoadedEventType string
+
+// BrowserPageDomContentLoadedEventData defines model for BrowserPageDomContentLoadedEventData.
+type BrowserPageDomContentLoadedEventData struct {
+	// CdpTimestamp Chrome monotonic clock value in seconds at which DOMContentLoaded fired, relative to browser process start (not Unix epoch). Use `ts` for wall-clock time.
+	CdpTimestamp float32 `json:"cdp_timestamp"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserPageLayoutSettledEvent A browser layout settled event emitted 1 second after page load with no intervening layout shifts, indicating visual stability. Each layout shift resets the 1-second timer.
+type BrowserPageLayoutSettledEvent struct {
+	// Data Browser event context stamped by the browser monitor onto all CDP-sourced events. Identifies the target, frame, and navigation epoch in which the event occurred.
+	Data *BrowserEventContext `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                             `json:"ts"`
+	Type BrowserPageLayoutSettledEventType `json:"type"`
+}
+
+// BrowserPageLayoutSettledEventType defines model for BrowserPageLayoutSettledEvent.Type.
+type BrowserPageLayoutSettledEventType string
+
+// BrowserPageLayoutShiftEvent A browser cumulative layout shift (CLS) event from the Performance Timeline API.
+type BrowserPageLayoutShiftEvent struct {
+	Data *BrowserPageLayoutShiftEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                           `json:"ts"`
+	Type BrowserPageLayoutShiftEventType `json:"type"`
+}
+
+// BrowserPageLayoutShiftEventType defines model for BrowserPageLayoutShiftEvent.Type.
+type BrowserPageLayoutShiftEventType string
+
+// BrowserPageLayoutShiftEventData defines model for BrowserPageLayoutShiftEventData.
+type BrowserPageLayoutShiftEventData struct {
+	// Duration Duration of the layout shift entry in milliseconds (always 0 for layout shifts per spec).
+	Duration float32 `json:"duration"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LayoutShiftDetails PerformanceLayoutShift attributes from the Performance Timeline entry.
+	LayoutShiftDetails *struct {
+		// HadRecentInput True if the layout shift was preceded by user input within 500ms, excluding it from CLS.
+		HadRecentInput *bool `json:"had_recent_input,omitempty"`
+
+		// Value Layout shift score for this entry (contribution to CLS).
+		Value *float32 `json:"value,omitempty"`
+	} `json:"layout_shift_details,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// SourceFrameId CDP frame identifier of the frame where the layout shift occurred.
+	SourceFrameId string `json:"source_frame_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Time Performance Timeline timestamp of the layout shift in milliseconds.
+	Time float32 `json:"time"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserPageLcpEvent A browser Largest Contentful Paint (LCP) event from the Performance Timeline API.
+type BrowserPageLcpEvent struct {
+	Data *BrowserPageLcpEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                   `json:"ts"`
+	Type BrowserPageLcpEventType `json:"type"`
+}
+
+// BrowserPageLcpEventType defines model for BrowserPageLcpEvent.Type.
+type BrowserPageLcpEventType string
+
+// BrowserPageLcpEventData defines model for BrowserPageLcpEventData.
+type BrowserPageLcpEventData struct {
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LcpDetails LargestContentfulPaint attributes from the Performance Timeline entry.
+	LcpDetails *struct {
+		// ElementId id attribute of the LCP element, if present.
+		ElementId *string `json:"element_id,omitempty"`
+
+		// LoadTime Load time of the LCP element in milliseconds.
+		LoadTime *float32 `json:"load_time,omitempty"`
+
+		// NodeId CDP DOM node identifier of the LCP element.
+		NodeId *int `json:"node_id,omitempty"`
+
+		// RenderTime Render time of the LCP element in milliseconds; 0 for cross-origin images without Timing-Allow-Origin.
+		RenderTime *float32 `json:"render_time,omitempty"`
+
+		// Size Visible area of the LCP element in pixels squared.
+		Size *float32 `json:"size,omitempty"`
+
+		// Url URL of the LCP element for image or video elements.
+		Url *string `json:"url,omitempty"`
+	} `json:"lcp_details,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// SourceFrameId CDP frame identifier of the frame where the LCP element was rendered.
+	SourceFrameId string `json:"source_frame_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Time Performance Timeline timestamp of the LCP entry in milliseconds.
+	Time float32 `json:"time"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserPageLoadEvent A browser page load event (CDP Page.loadEventFired).
+type BrowserPageLoadEvent struct {
+	Data *BrowserPageLoadEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                    `json:"ts"`
+	Type BrowserPageLoadEventType `json:"type"`
+}
+
+// BrowserPageLoadEventType defines model for BrowserPageLoadEvent.Type.
+type BrowserPageLoadEventType string
+
+// BrowserPageLoadEventData defines model for BrowserPageLoadEventData.
+type BrowserPageLoadEventData struct {
+	// CdpTimestamp Chrome monotonic clock value in seconds at which the load event fired, relative to browser process start (not Unix epoch). Use `ts` for wall-clock time.
+	CdpTimestamp float32 `json:"cdp_timestamp"`
+
+	// FrameId CDP frame identifier within the target.
+	FrameId *string `json:"frame_id,omitempty"`
+
+	// LoaderId CDP document loader identifier, reset on each navigation.
+	LoaderId *string `json:"loader_id,omitempty"`
+
+	// NavSeq Monotonically increasing navigation sequence number, incremented on each top-level navigation within the target.
+	NavSeq int64 `json:"nav_seq"`
+
+	// SessionId CDP session identifier for the target connection.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier (stable across navigations within a tab).
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL relevant to this event; page URL for navigation and page events, request URL for network events.
+	Url *string `json:"url,omitempty"`
+}
+
+// BrowserPageNavigationEvent A browser page navigation started event (CDP Page.frameNavigated). Carries nav context fields inline but not nav_seq, as this event resets the navigation epoch.
+type BrowserPageNavigationEvent struct {
+	Data *BrowserPageNavigationEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                          `json:"ts"`
+	Type BrowserPageNavigationEventType `json:"type"`
+}
+
+// BrowserPageNavigationEventType defines model for BrowserPageNavigationEvent.Type.
+type BrowserPageNavigationEventType string
+
+// BrowserPageNavigationEventData defines model for BrowserPageNavigationEventData.
+type BrowserPageNavigationEventData struct {
+	// FrameId CDP frame identifier of the navigated frame.
+	FrameId string `json:"frame_id"`
+
+	// LoaderId New CDP document loader identifier assigned for this navigation.
+	LoaderId string `json:"loader_id"`
+
+	// ParentFrameId Parent frame identifier for subframe navigations; absent for top-level navigations.
+	ParentFrameId *string `json:"parent_frame_id,omitempty"`
+
+	// SessionId CDP session identifier.
+	SessionId string `json:"session_id"`
+
+	// TargetId Browser target identifier.
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Url URL navigated to.
+	Url string `json:"url"`
+}
+
+// BrowserPageNavigationSettledEvent Emitted when page_dom_content_loaded and page_layout_settled have both fired for the same navigation, indicating the page is loaded and visually stable. Independent of network_idle; a single pending request does not block it.
+type BrowserPageNavigationSettledEvent struct {
+	// Data Browser event context stamped by the browser monitor onto all CDP-sourced events. Identifies the target, frame, and navigation epoch in which the event occurred.
+	Data *BrowserEventContext `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                                 `json:"ts"`
+	Type BrowserPageNavigationSettledEventType `json:"type"`
+}
+
+// BrowserPageNavigationSettledEventType defines model for BrowserPageNavigationSettledEvent.Type.
+type BrowserPageNavigationSettledEventType string
+
+// BrowserPageTabOpenedEvent A new browser tab or target was opened (CDP Target.attachedToTarget for page targets). Fires before a CDP session is attached to the new target, so `session_id`, `frame_id`, `loader_id`, and `nav_seq` are absent; this event does not compose `BrowserEventContext`. Consumers reading context fields generically should treat it as a special case.
+type BrowserPageTabOpenedEvent struct {
+	Data *BrowserPageTabOpenedEventData `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source BrowserEventSource `json:"source"`
+
+	// Truncated True if the data field was truncated due to size limits.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Event timestamp in Unix microseconds.
+	Ts   int64                         `json:"ts"`
+	Type BrowserPageTabOpenedEventType `json:"type"`
+}
+
+// BrowserPageTabOpenedEventType defines model for BrowserPageTabOpenedEvent.Type.
+type BrowserPageTabOpenedEventType string
+
+// BrowserPageTabOpenedEventData defines model for BrowserPageTabOpenedEventData.
+type BrowserPageTabOpenedEventData struct {
+	// OpenerId Target identifier of the tab that opened this one, if any.
+	OpenerId *string `json:"opener_id,omitempty"`
+
+	// TargetId CDP target identifier for the newly opened tab.
+	TargetId string `json:"target_id"`
+
+	// TargetType CDP target type of the page that produced the event.
+	TargetType BrowserTargetType `json:"target_type"`
+
+	// Title Initial page title of the new tab.
+	Title *string `json:"title,omitempty"`
+
+	// Url Initial URL of the new tab.
+	Url string `json:"url"`
+}
+
+// BrowserTargetType CDP target type of the page that produced the event.
+type BrowserTargetType string
+
+// BrowserTelemetryCategoriesConfig Per-category telemetry capture settings for browser events.
+type BrowserTelemetryCategoriesConfig struct {
+	// Api Kernel-image-layer activity that the customer drives: inbound API calls to the kernel-images-api server and extension-mediated captcha solve attempts. CDP proxy and live view session lifecycle events are infrastructure and live in the always-on `system` category.
+	Api *BrowserTelemetryCategoryConfig `json:"api,omitempty"`
+
+	// Console Console output (log, warn, error) and uncaught exceptions.
+	Console *BrowserTelemetryCategoryConfig `json:"console,omitempty"`
+
+	// Interaction User interaction events (clicks, keydowns, scroll).
+	Interaction *BrowserTelemetryCategoryConfig `json:"interaction,omitempty"`
+
+	// Network HTTP request/response metadata.
+	Network *BrowserTelemetryCategoryConfig `json:"network,omitempty"`
+
+	// Page Page lifecycle events (navigation, load, layout shifts, LCP).
+	Page *BrowserTelemetryCategoryConfig `json:"page,omitempty"`
+}
+
+// BrowserTelemetryCategoryConfig Configuration for a single telemetry category.
+type BrowserTelemetryCategoryConfig struct {
+	// Enabled Whether this category is captured. In PUT requests, omitting this field defaults to true (category enabled). In PATCH requests, omitting this field (or sending an empty object `{}`) is a no-op; the category retains its current state. To enable or disable a category via PATCH, you must send an explicit `true` or `false`.
+	Enabled *bool `json:"enabled,omitempty"`
+}
+
+// BrowserTelemetryConfig Telemetry configuration for a browser. Per-category capture settings. Omit a category or set enabled: true to capture it. Set enabled: false to exclude it. Omit the browser key entirely to capture all categories. Set all five categories to enabled: false to clear the telemetry configuration.
+type BrowserTelemetryConfig struct {
+	// Browser Per-category telemetry capture settings for browser events.
+	Browser *BrowserTelemetryCategoriesConfig `json:"browser,omitempty"`
+}
+
+// ChromiumConfigureError Failure from batched chromium configure — includes which phase failed.
+type ChromiumConfigureError struct {
+	Message string `json:"message"`
+
+	// Phase configure_phase maps to restart/filesystem/policy/extension/profile/display work; navigate_phase is retained for compatibility.
+	Phase ChromiumConfigureErrorPhase `json:"phase"`
+
+	// Step Optional configure step that failed.
+	Step *ChromiumConfigureErrorStep `json:"step,omitempty"`
+}
+
+// ChromiumConfigureErrorPhase configure_phase maps to restart/filesystem/policy/extension/profile/display work; navigate_phase is retained for compatibility.
+type ChromiumConfigureErrorPhase string
+
+// ChromiumConfigureErrorStep Optional configure step that failed.
+type ChromiumConfigureErrorStep string
 
 // ClickMouseRequest defines model for ClickMouseRequest.
 type ClickMouseRequest struct {
@@ -491,6 +2437,11 @@ type FileSystemEvent struct {
 
 // FileSystemEventType Event type.
 type FileSystemEventType string
+
+// KnownBrowserTelemetryEvent Discriminated union of browser telemetry events emitted by the Kernel image. This is a structural taxonomy: any event on the telemetry stream whose `data` conforms to one of the variants below (selected by `type`) is a `KnownBrowserTelemetryEvent`, regardless of who published it. Caller-published events via POST /telemetry/events are not constrained to this union; see `TelemetryEvent` for the wire shape. Validation of caller payloads against this taxonomy is the consumer's responsibility.
+type KnownBrowserTelemetryEvent struct {
+	union json.RawMessage
+}
 
 // ListFiles Array of file or directory information entries.
 type ListFiles = []FileInfo
@@ -734,6 +2685,24 @@ type ProcessStreamEventEvent string
 // ProcessStreamEventStream Source stream of the data chunk.
 type ProcessStreamEventStream string
 
+// PublishEventRequest Request body for publishing an event into the telemetry stream.
+type PublishEventRequest struct {
+	// Category Event category.
+	Category *PublishEventRequestCategory `json:"category,omitempty"`
+
+	// Data Telemetry event payload.
+	Data interface{} `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source *BrowserEventSource `json:"source,omitempty"`
+
+	// Type Event type identifier.
+	Type string `json:"type"`
+}
+
+// PublishEventRequestCategory Event category.
+type PublishEventRequestCategory string
+
 // RecorderInfo defines model for RecorderInfo.
 type RecorderInfo struct {
 	// FinishedAt Timestamp when recording finished
@@ -843,6 +2812,51 @@ type StopRecordingRequest struct {
 	Id *string `json:"id,omitempty"`
 }
 
+// TelemetryEnvelope The envelope assigned to a successfully published event.
+type TelemetryEnvelope struct {
+	// Event A telemetry event. The wire-level event shape accepted by the publish endpoint and emitted on the SSE stream. Arbitrary `type` strings and `data` payloads are admitted. For browser events emitted by the Kernel image, `data` conforms to the per-type schema documented in the `Browser*Event` / `Browser*EventData` definitions, selected by `type`.
+	Event TelemetryEvent `json:"event"`
+
+	// Seq Process-monotonic sequence number assigned across the lifetime of the server. Use with Last-Event-ID to resume the SSE stream from this point.
+	Seq int64 `json:"seq"`
+}
+
+// TelemetryEvent A telemetry event. The wire-level event shape accepted by the publish endpoint and emitted on the SSE stream. Arbitrary `type` strings and `data` payloads are admitted. For browser events emitted by the Kernel image, `data` conforms to the per-type schema documented in the `Browser*Event` / `Browser*EventData` definitions, selected by `type`.
+type TelemetryEvent struct {
+	// Category Event category.
+	Category *TelemetryEventCategory `json:"category,omitempty"`
+
+	// Data Arbitrary JSON payload. For browser events listed in `KnownBrowserTelemetryEvent`, the payload conforms to the corresponding `Browser*EventData` schema.
+	Data interface{} `json:"data,omitempty"`
+
+	// Source Provenance metadata identifying which producer emitted the event.
+	Source *BrowserEventSource `json:"source,omitempty"`
+
+	// Truncated Set by the server when the data field was truncated to fit the size limit.
+	Truncated *bool `json:"truncated,omitempty"`
+
+	// Ts Unix timestamp in microseconds. Defaults to the current time when omitted.
+	Ts *int64 `json:"ts,omitempty"`
+
+	// Type Event type identifier.
+	Type string `json:"type"`
+}
+
+// TelemetryEventCategory Event category.
+type TelemetryEventCategory string
+
+// TelemetryState Current telemetry configuration.
+type TelemetryState struct {
+	// AppliedAt Wall-clock time at which the current configuration was applied. Omitted when telemetry is not configured.
+	AppliedAt *time.Time `json:"applied_at,omitempty"`
+
+	// Config Telemetry configuration for a browser. Per-category capture settings. Omit a category or set enabled: true to capture it. Set enabled: false to exclude it. Omit the browser key entirely to capture all categories. Set all five categories to enabled: false to clear the telemetry configuration.
+	Config BrowserTelemetryConfig `json:"config"`
+
+	// Seq Process-monotonic sequence number of the last published event. Does not reset across configuration changes.
+	Seq int64 `json:"seq"`
+}
+
 // TypeTextRequest defines model for TypeTextRequest.
 type TypeTextRequest struct {
 	// Delay Delay in milliseconds between keystrokes. Ignored when smooth is true.
@@ -901,6 +2915,33 @@ type UploadExtensionsAndRestartMultipartBody struct {
 		// ZipFile Zip archive containing an unpacked Chromium extension (must include manifest.json)
 		ZipFile openapi_types.File `json:"zip_file"`
 	} `json:"extensions"`
+}
+
+// ChromiumConfigureMultipartBody defines parameters for ChromiumConfigure.
+type ChromiumConfigureMultipartBody struct {
+	// ChromePolicies UTF-8 JSON policy override map — same semantics as PATCH /chromium/policies.
+	ChromePolicies *string `json:"chrome_policies,omitempty"`
+
+	// ChromiumFlags UTF-8 JSON object `{"flags":["--kiosk"]}` — same semantics as PATCH /chromium/flags.
+	ChromiumFlags *string `json:"chromium_flags,omitempty"`
+
+	// Display UTF-8 JSON object matching `#/components/schemas/PatchDisplayRequest` (width/height/etc.). When combined with restart-triggering fields, the resize is applied while Chromium is stopped and Chromium is started once at the end.
+	Display *string `json:"display,omitempty"`
+
+	// Extensions Extension zips paired with consecutive extensions.name fields (same as upload-extensions-and-restart).
+	Extensions *[]struct {
+		Name    string             `json:"name"`
+		ZipFile openapi_types.File `json:"zip_file"`
+	} `json:"extensions,omitempty"`
+
+	// ProfileArchive tar.zst archive containing the desired `/home/kernel/user-data` profile contents. Prefer archives whose root entries are the profile files/directories themselves (for example `Default/Preferences`). Use `strip_components` only when uploading an archive that includes leading wrapper directories.
+	ProfileArchive *openapi_types.File `json:"profile_archive,omitempty"`
+
+	// StartUrl URL text to navigate after configure. Bare hosts are normalized to https://, length is capped at 2048 bytes, and Chrome decides which schemes are navigable.
+	StartUrl *string `json:"start_url,omitempty"`
+
+	// StripComponents Optional number of leading path components to strip from profile_archive entries (non-negative integer as text).
+	StripComponents *string `json:"strip_components,omitempty"`
 }
 
 // DownloadDirZipParams defines parameters for DownloadDirZip.
@@ -1001,6 +3042,12 @@ type DownloadRecordingParams struct {
 	Id *string `form:"id,omitempty" json:"id,omitempty"`
 }
 
+// StreamTelemetryEventsParams defines parameters for StreamTelemetryEvents.
+type StreamTelemetryEventsParams struct {
+	// LastEventID Resume after this sequence number. Omit or send 0 to start from the current position. Sequence numbers are process-monotonic, so any previous value resumes correctly from that point.
+	LastEventID *string `json:"Last-Event-ID,omitempty"`
+}
+
 // PatchChromiumFlagsJSONRequestBody defines body for PatchChromiumFlags for application/json ContentType.
 type PatchChromiumFlagsJSONRequestBody PatchChromiumFlagsJSONBody
 
@@ -1039,6 +3086,9 @@ type ScrollJSONRequestBody = ScrollRequest
 
 // TypeTextJSONRequestBody defines body for TypeText for application/json ContentType.
 type TypeTextJSONRequestBody = TypeTextRequest
+
+// ChromiumConfigureMultipartRequestBody defines body for ChromiumConfigure for multipart/form-data ContentType.
+type ChromiumConfigureMultipartRequestBody ChromiumConfigureMultipartBody
 
 // PatchDisplayJSONRequestBody defines body for PatchDisplay for application/json ContentType.
 type PatchDisplayJSONRequestBody = PatchDisplayRequest
@@ -1096,6 +3146,884 @@ type StartRecordingJSONRequestBody = StartRecordingRequest
 
 // StopRecordingJSONRequestBody defines body for StopRecording for application/json ContentType.
 type StopRecordingJSONRequestBody = StopRecordingRequest
+
+// PatchTelemetryJSONRequestBody defines body for PatchTelemetry for application/json ContentType.
+type PatchTelemetryJSONRequestBody = BrowserTelemetryConfig
+
+// PutTelemetryJSONRequestBody defines body for PutTelemetry for application/json ContentType.
+type PutTelemetryJSONRequestBody = BrowserTelemetryConfig
+
+// PublishTelemetryEventJSONRequestBody defines body for PublishTelemetryEvent for application/json ContentType.
+type PublishTelemetryEventJSONRequestBody = PublishEventRequest
+
+// AsBrowserConsoleLogEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserConsoleLogEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserConsoleLogEvent() (BrowserConsoleLogEvent, error) {
+	var body BrowserConsoleLogEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserConsoleLogEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserConsoleLogEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserConsoleLogEvent(v BrowserConsoleLogEvent) error {
+	v.Type = "console_log"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserConsoleLogEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserConsoleLogEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserConsoleLogEvent(v BrowserConsoleLogEvent) error {
+	v.Type = "console_log"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserConsoleErrorEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserConsoleErrorEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserConsoleErrorEvent() (BrowserConsoleErrorEvent, error) {
+	var body BrowserConsoleErrorEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserConsoleErrorEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserConsoleErrorEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserConsoleErrorEvent(v BrowserConsoleErrorEvent) error {
+	v.Type = "console_error"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserConsoleErrorEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserConsoleErrorEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserConsoleErrorEvent(v BrowserConsoleErrorEvent) error {
+	v.Type = "console_error"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserNetworkRequestEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserNetworkRequestEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserNetworkRequestEvent() (BrowserNetworkRequestEvent, error) {
+	var body BrowserNetworkRequestEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserNetworkRequestEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserNetworkRequestEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserNetworkRequestEvent(v BrowserNetworkRequestEvent) error {
+	v.Type = "network_request"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserNetworkRequestEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserNetworkRequestEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserNetworkRequestEvent(v BrowserNetworkRequestEvent) error {
+	v.Type = "network_request"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserNetworkResponseEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserNetworkResponseEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserNetworkResponseEvent() (BrowserNetworkResponseEvent, error) {
+	var body BrowserNetworkResponseEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserNetworkResponseEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserNetworkResponseEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserNetworkResponseEvent(v BrowserNetworkResponseEvent) error {
+	v.Type = "network_response"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserNetworkResponseEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserNetworkResponseEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserNetworkResponseEvent(v BrowserNetworkResponseEvent) error {
+	v.Type = "network_response"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserNetworkLoadingFailedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserNetworkLoadingFailedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserNetworkLoadingFailedEvent() (BrowserNetworkLoadingFailedEvent, error) {
+	var body BrowserNetworkLoadingFailedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserNetworkLoadingFailedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserNetworkLoadingFailedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserNetworkLoadingFailedEvent(v BrowserNetworkLoadingFailedEvent) error {
+	v.Type = "network_loading_failed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserNetworkLoadingFailedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserNetworkLoadingFailedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserNetworkLoadingFailedEvent(v BrowserNetworkLoadingFailedEvent) error {
+	v.Type = "network_loading_failed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserNetworkIdleEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserNetworkIdleEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserNetworkIdleEvent() (BrowserNetworkIdleEvent, error) {
+	var body BrowserNetworkIdleEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserNetworkIdleEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserNetworkIdleEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserNetworkIdleEvent(v BrowserNetworkIdleEvent) error {
+	v.Type = "network_idle"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserNetworkIdleEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserNetworkIdleEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserNetworkIdleEvent(v BrowserNetworkIdleEvent) error {
+	v.Type = "network_idle"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageNavigationEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageNavigationEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageNavigationEvent() (BrowserPageNavigationEvent, error) {
+	var body BrowserPageNavigationEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageNavigationEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageNavigationEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageNavigationEvent(v BrowserPageNavigationEvent) error {
+	v.Type = "page_navigation"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageNavigationEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageNavigationEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageNavigationEvent(v BrowserPageNavigationEvent) error {
+	v.Type = "page_navigation"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageDomContentLoadedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageDomContentLoadedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageDomContentLoadedEvent() (BrowserPageDomContentLoadedEvent, error) {
+	var body BrowserPageDomContentLoadedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageDomContentLoadedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageDomContentLoadedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageDomContentLoadedEvent(v BrowserPageDomContentLoadedEvent) error {
+	v.Type = "page_dom_content_loaded"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageDomContentLoadedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageDomContentLoadedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageDomContentLoadedEvent(v BrowserPageDomContentLoadedEvent) error {
+	v.Type = "page_dom_content_loaded"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageLoadEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageLoadEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageLoadEvent() (BrowserPageLoadEvent, error) {
+	var body BrowserPageLoadEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageLoadEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageLoadEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageLoadEvent(v BrowserPageLoadEvent) error {
+	v.Type = "page_load"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageLoadEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageLoadEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageLoadEvent(v BrowserPageLoadEvent) error {
+	v.Type = "page_load"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageTabOpenedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageTabOpenedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageTabOpenedEvent() (BrowserPageTabOpenedEvent, error) {
+	var body BrowserPageTabOpenedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageTabOpenedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageTabOpenedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageTabOpenedEvent(v BrowserPageTabOpenedEvent) error {
+	v.Type = "page_tab_opened"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageTabOpenedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageTabOpenedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageTabOpenedEvent(v BrowserPageTabOpenedEvent) error {
+	v.Type = "page_tab_opened"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageLayoutShiftEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageLayoutShiftEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageLayoutShiftEvent() (BrowserPageLayoutShiftEvent, error) {
+	var body BrowserPageLayoutShiftEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageLayoutShiftEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageLayoutShiftEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageLayoutShiftEvent(v BrowserPageLayoutShiftEvent) error {
+	v.Type = "page_layout_shift"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageLayoutShiftEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageLayoutShiftEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageLayoutShiftEvent(v BrowserPageLayoutShiftEvent) error {
+	v.Type = "page_layout_shift"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageLcpEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageLcpEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageLcpEvent() (BrowserPageLcpEvent, error) {
+	var body BrowserPageLcpEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageLcpEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageLcpEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageLcpEvent(v BrowserPageLcpEvent) error {
+	v.Type = "page_lcp"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageLcpEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageLcpEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageLcpEvent(v BrowserPageLcpEvent) error {
+	v.Type = "page_lcp"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageLayoutSettledEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageLayoutSettledEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageLayoutSettledEvent() (BrowserPageLayoutSettledEvent, error) {
+	var body BrowserPageLayoutSettledEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageLayoutSettledEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageLayoutSettledEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageLayoutSettledEvent(v BrowserPageLayoutSettledEvent) error {
+	v.Type = "page_layout_settled"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageLayoutSettledEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageLayoutSettledEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageLayoutSettledEvent(v BrowserPageLayoutSettledEvent) error {
+	v.Type = "page_layout_settled"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserPageNavigationSettledEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserPageNavigationSettledEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserPageNavigationSettledEvent() (BrowserPageNavigationSettledEvent, error) {
+	var body BrowserPageNavigationSettledEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserPageNavigationSettledEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserPageNavigationSettledEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserPageNavigationSettledEvent(v BrowserPageNavigationSettledEvent) error {
+	v.Type = "page_navigation_settled"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserPageNavigationSettledEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserPageNavigationSettledEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserPageNavigationSettledEvent(v BrowserPageNavigationSettledEvent) error {
+	v.Type = "page_navigation_settled"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserInteractionClickEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserInteractionClickEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserInteractionClickEvent() (BrowserInteractionClickEvent, error) {
+	var body BrowserInteractionClickEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserInteractionClickEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserInteractionClickEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserInteractionClickEvent(v BrowserInteractionClickEvent) error {
+	v.Type = "interaction_click"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserInteractionClickEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserInteractionClickEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserInteractionClickEvent(v BrowserInteractionClickEvent) error {
+	v.Type = "interaction_click"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserInteractionKeyEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserInteractionKeyEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserInteractionKeyEvent() (BrowserInteractionKeyEvent, error) {
+	var body BrowserInteractionKeyEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserInteractionKeyEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserInteractionKeyEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserInteractionKeyEvent(v BrowserInteractionKeyEvent) error {
+	v.Type = "interaction_key"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserInteractionKeyEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserInteractionKeyEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserInteractionKeyEvent(v BrowserInteractionKeyEvent) error {
+	v.Type = "interaction_key"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserInteractionScrollSettledEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserInteractionScrollSettledEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserInteractionScrollSettledEvent() (BrowserInteractionScrollSettledEvent, error) {
+	var body BrowserInteractionScrollSettledEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserInteractionScrollSettledEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserInteractionScrollSettledEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserInteractionScrollSettledEvent(v BrowserInteractionScrollSettledEvent) error {
+	v.Type = "interaction_scroll_settled"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserInteractionScrollSettledEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserInteractionScrollSettledEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserInteractionScrollSettledEvent(v BrowserInteractionScrollSettledEvent) error {
+	v.Type = "interaction_scroll_settled"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserMonitorScreenshotEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserMonitorScreenshotEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserMonitorScreenshotEvent() (BrowserMonitorScreenshotEvent, error) {
+	var body BrowserMonitorScreenshotEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserMonitorScreenshotEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserMonitorScreenshotEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserMonitorScreenshotEvent(v BrowserMonitorScreenshotEvent) error {
+	v.Type = "monitor_screenshot"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserMonitorScreenshotEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserMonitorScreenshotEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserMonitorScreenshotEvent(v BrowserMonitorScreenshotEvent) error {
+	v.Type = "monitor_screenshot"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserMonitorDisconnectedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserMonitorDisconnectedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserMonitorDisconnectedEvent() (BrowserMonitorDisconnectedEvent, error) {
+	var body BrowserMonitorDisconnectedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserMonitorDisconnectedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserMonitorDisconnectedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserMonitorDisconnectedEvent(v BrowserMonitorDisconnectedEvent) error {
+	v.Type = "monitor_disconnected"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserMonitorDisconnectedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserMonitorDisconnectedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserMonitorDisconnectedEvent(v BrowserMonitorDisconnectedEvent) error {
+	v.Type = "monitor_disconnected"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserMonitorReconnectedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserMonitorReconnectedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserMonitorReconnectedEvent() (BrowserMonitorReconnectedEvent, error) {
+	var body BrowserMonitorReconnectedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserMonitorReconnectedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserMonitorReconnectedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserMonitorReconnectedEvent(v BrowserMonitorReconnectedEvent) error {
+	v.Type = "monitor_reconnected"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserMonitorReconnectedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserMonitorReconnectedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserMonitorReconnectedEvent(v BrowserMonitorReconnectedEvent) error {
+	v.Type = "monitor_reconnected"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserMonitorReconnectFailedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserMonitorReconnectFailedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserMonitorReconnectFailedEvent() (BrowserMonitorReconnectFailedEvent, error) {
+	var body BrowserMonitorReconnectFailedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserMonitorReconnectFailedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserMonitorReconnectFailedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserMonitorReconnectFailedEvent(v BrowserMonitorReconnectFailedEvent) error {
+	v.Type = "monitor_reconnect_failed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserMonitorReconnectFailedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserMonitorReconnectFailedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserMonitorReconnectFailedEvent(v BrowserMonitorReconnectFailedEvent) error {
+	v.Type = "monitor_reconnect_failed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserMonitorInitFailedEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserMonitorInitFailedEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserMonitorInitFailedEvent() (BrowserMonitorInitFailedEvent, error) {
+	var body BrowserMonitorInitFailedEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserMonitorInitFailedEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserMonitorInitFailedEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserMonitorInitFailedEvent(v BrowserMonitorInitFailedEvent) error {
+	v.Type = "monitor_init_failed"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserMonitorInitFailedEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserMonitorInitFailedEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserMonitorInitFailedEvent(v BrowserMonitorInitFailedEvent) error {
+	v.Type = "monitor_init_failed"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserApiCallEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserApiCallEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserApiCallEvent() (BrowserApiCallEvent, error) {
+	var body BrowserApiCallEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserApiCallEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserApiCallEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserApiCallEvent(v BrowserApiCallEvent) error {
+	v.Type = "api_call"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserApiCallEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserApiCallEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserApiCallEvent(v BrowserApiCallEvent) error {
+	v.Type = "api_call"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserCdpConnectEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserCdpConnectEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserCdpConnectEvent() (BrowserCdpConnectEvent, error) {
+	var body BrowserCdpConnectEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserCdpConnectEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserCdpConnectEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserCdpConnectEvent(v BrowserCdpConnectEvent) error {
+	v.Type = "cdp_connect"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserCdpConnectEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserCdpConnectEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserCdpConnectEvent(v BrowserCdpConnectEvent) error {
+	v.Type = "cdp_connect"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserCdpDisconnectEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserCdpDisconnectEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserCdpDisconnectEvent() (BrowserCdpDisconnectEvent, error) {
+	var body BrowserCdpDisconnectEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserCdpDisconnectEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserCdpDisconnectEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserCdpDisconnectEvent(v BrowserCdpDisconnectEvent) error {
+	v.Type = "cdp_disconnect"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserCdpDisconnectEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserCdpDisconnectEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserCdpDisconnectEvent(v BrowserCdpDisconnectEvent) error {
+	v.Type = "cdp_disconnect"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserLiveViewConnectEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserLiveViewConnectEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserLiveViewConnectEvent() (BrowserLiveViewConnectEvent, error) {
+	var body BrowserLiveViewConnectEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserLiveViewConnectEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserLiveViewConnectEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserLiveViewConnectEvent(v BrowserLiveViewConnectEvent) error {
+	v.Type = "live_view_connect"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserLiveViewConnectEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserLiveViewConnectEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserLiveViewConnectEvent(v BrowserLiveViewConnectEvent) error {
+	v.Type = "live_view_connect"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserLiveViewDisconnectEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserLiveViewDisconnectEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserLiveViewDisconnectEvent() (BrowserLiveViewDisconnectEvent, error) {
+	var body BrowserLiveViewDisconnectEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserLiveViewDisconnectEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserLiveViewDisconnectEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserLiveViewDisconnectEvent(v BrowserLiveViewDisconnectEvent) error {
+	v.Type = "live_view_disconnect"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserLiveViewDisconnectEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserLiveViewDisconnectEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserLiveViewDisconnectEvent(v BrowserLiveViewDisconnectEvent) error {
+	v.Type = "live_view_disconnect"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+// AsBrowserCaptchaSolveResultEvent returns the union data inside the KnownBrowserTelemetryEvent as a BrowserCaptchaSolveResultEvent
+func (t KnownBrowserTelemetryEvent) AsBrowserCaptchaSolveResultEvent() (BrowserCaptchaSolveResultEvent, error) {
+	var body BrowserCaptchaSolveResultEvent
+	err := json.Unmarshal(t.union, &body)
+	return body, err
+}
+
+// FromBrowserCaptchaSolveResultEvent overwrites any union data inside the KnownBrowserTelemetryEvent as the provided BrowserCaptchaSolveResultEvent
+func (t *KnownBrowserTelemetryEvent) FromBrowserCaptchaSolveResultEvent(v BrowserCaptchaSolveResultEvent) error {
+	v.Type = "captcha_solve_result"
+	b, err := json.Marshal(v)
+	t.union = b
+	return err
+}
+
+// MergeBrowserCaptchaSolveResultEvent performs a merge with any union data inside the KnownBrowserTelemetryEvent, using the provided BrowserCaptchaSolveResultEvent
+func (t *KnownBrowserTelemetryEvent) MergeBrowserCaptchaSolveResultEvent(v BrowserCaptchaSolveResultEvent) error {
+	v.Type = "captcha_solve_result"
+	b, err := json.Marshal(v)
+	if err != nil {
+		return err
+	}
+
+	merged, err := runtime.JSONMerge(t.union, b)
+	t.union = merged
+	return err
+}
+
+func (t KnownBrowserTelemetryEvent) Discriminator() (string, error) {
+	var discriminator struct {
+		Discriminator string `json:"type"`
+	}
+	err := json.Unmarshal(t.union, &discriminator)
+	return discriminator.Discriminator, err
+}
+
+func (t KnownBrowserTelemetryEvent) ValueByDiscriminator() (interface{}, error) {
+	discriminator, err := t.Discriminator()
+	if err != nil {
+		return nil, err
+	}
+	switch discriminator {
+	case "api_call":
+		return t.AsBrowserApiCallEvent()
+	case "captcha_solve_result":
+		return t.AsBrowserCaptchaSolveResultEvent()
+	case "cdp_connect":
+		return t.AsBrowserCdpConnectEvent()
+	case "cdp_disconnect":
+		return t.AsBrowserCdpDisconnectEvent()
+	case "console_error":
+		return t.AsBrowserConsoleErrorEvent()
+	case "console_log":
+		return t.AsBrowserConsoleLogEvent()
+	case "interaction_click":
+		return t.AsBrowserInteractionClickEvent()
+	case "interaction_key":
+		return t.AsBrowserInteractionKeyEvent()
+	case "interaction_scroll_settled":
+		return t.AsBrowserInteractionScrollSettledEvent()
+	case "live_view_connect":
+		return t.AsBrowserLiveViewConnectEvent()
+	case "live_view_disconnect":
+		return t.AsBrowserLiveViewDisconnectEvent()
+	case "monitor_disconnected":
+		return t.AsBrowserMonitorDisconnectedEvent()
+	case "monitor_init_failed":
+		return t.AsBrowserMonitorInitFailedEvent()
+	case "monitor_reconnect_failed":
+		return t.AsBrowserMonitorReconnectFailedEvent()
+	case "monitor_reconnected":
+		return t.AsBrowserMonitorReconnectedEvent()
+	case "monitor_screenshot":
+		return t.AsBrowserMonitorScreenshotEvent()
+	case "network_idle":
+		return t.AsBrowserNetworkIdleEvent()
+	case "network_loading_failed":
+		return t.AsBrowserNetworkLoadingFailedEvent()
+	case "network_request":
+		return t.AsBrowserNetworkRequestEvent()
+	case "network_response":
+		return t.AsBrowserNetworkResponseEvent()
+	case "page_dom_content_loaded":
+		return t.AsBrowserPageDomContentLoadedEvent()
+	case "page_layout_settled":
+		return t.AsBrowserPageLayoutSettledEvent()
+	case "page_layout_shift":
+		return t.AsBrowserPageLayoutShiftEvent()
+	case "page_lcp":
+		return t.AsBrowserPageLcpEvent()
+	case "page_load":
+		return t.AsBrowserPageLoadEvent()
+	case "page_navigation":
+		return t.AsBrowserPageNavigationEvent()
+	case "page_navigation_settled":
+		return t.AsBrowserPageNavigationSettledEvent()
+	case "page_tab_opened":
+		return t.AsBrowserPageTabOpenedEvent()
+	default:
+		return nil, errors.New("unknown discriminator value: " + discriminator)
+	}
+}
+
+func (t KnownBrowserTelemetryEvent) MarshalJSON() ([]byte, error) {
+	b, err := t.union.MarshalJSON()
+	return b, err
+}
+
+func (t *KnownBrowserTelemetryEvent) UnmarshalJSON(b []byte) error {
+	err := t.union.UnmarshalJSON(b)
+	return err
+}
 
 // RequestEditorFn  is the function signature for the RequestEditor callback function
 type RequestEditorFn func(ctx context.Context, req *http.Request) error
@@ -1239,6 +4167,9 @@ type ClientInterface interface {
 
 	TypeText(ctx context.Context, body TypeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
 
+	// ChromiumConfigureWithBody request with any body
+	ChromiumConfigureWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
 	// PatchDisplayWithBody request with any body
 	PatchDisplayWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
@@ -1366,6 +4297,33 @@ type ClientInterface interface {
 	StopRecordingWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
 
 	StopRecording(ctx context.Context, body StopRecordingJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// DisableScaleToZero request
+	DisableScaleToZero(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// EnableScaleToZero request
+	EnableScaleToZero(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// GetTelemetry request
+	GetTelemetry(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PatchTelemetryWithBody request with any body
+	PatchTelemetryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PatchTelemetry(ctx context.Context, body PatchTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PutTelemetryWithBody request with any body
+	PutTelemetryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PutTelemetry(ctx context.Context, body PutTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// PublishTelemetryEventWithBody request with any body
+	PublishTelemetryEventWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	PublishTelemetryEvent(ctx context.Context, body PublishTelemetryEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error)
+
+	// StreamTelemetryEvents request
+	StreamTelemetryEvents(ctx context.Context, params *StreamTelemetryEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error)
 }
 
 func (c *Client) PatchChromiumFlagsWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
@@ -1682,6 +4640,18 @@ func (c *Client) TypeTextWithBody(ctx context.Context, contentType string, body 
 
 func (c *Client) TypeText(ctx context.Context, body TypeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
 	req, err := NewTypeTextRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) ChromiumConfigureWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewChromiumConfigureRequestWithBody(c.Server, contentType, body)
 	if err != nil {
 		return nil, err
 	}
@@ -2268,6 +5238,126 @@ func (c *Client) StopRecording(ctx context.Context, body StopRecordingJSONReques
 	return c.Client.Do(req)
 }
 
+func (c *Client) DisableScaleToZero(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewDisableScaleToZeroRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) EnableScaleToZero(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewEnableScaleToZeroRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) GetTelemetry(ctx context.Context, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewGetTelemetryRequest(c.Server)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PatchTelemetryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTelemetryRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PatchTelemetry(ctx context.Context, body PatchTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPatchTelemetryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PutTelemetryWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutTelemetryRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PutTelemetry(ctx context.Context, body PutTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPutTelemetryRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PublishTelemetryEventWithBody(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublishTelemetryEventRequestWithBody(c.Server, contentType, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) PublishTelemetryEvent(ctx context.Context, body PublishTelemetryEventJSONRequestBody, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewPublishTelemetryEventRequest(c.Server, body)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
+func (c *Client) StreamTelemetryEvents(ctx context.Context, params *StreamTelemetryEventsParams, reqEditors ...RequestEditorFn) (*http.Response, error) {
+	req, err := NewStreamTelemetryEventsRequest(c.Server, params)
+	if err != nil {
+		return nil, err
+	}
+	req = req.WithContext(ctx)
+	if err := c.applyEditors(ctx, req, reqEditors); err != nil {
+		return nil, err
+	}
+	return c.Client.Do(req)
+}
+
 // NewPatchChromiumFlagsRequest calls the generic PatchChromiumFlags builder with application/json body
 func NewPatchChromiumFlagsRequest(server string, body PatchChromiumFlagsJSONRequestBody) (*http.Request, error) {
 	var bodyReader io.Reader
@@ -2812,6 +5902,35 @@ func NewTypeTextRequestWithBody(server string, contentType string, body io.Reade
 	}
 
 	operationPath := fmt.Sprintf("/computer/type")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewChromiumConfigureRequestWithBody generates requests for ChromiumConfigure with any type of body
+func NewChromiumConfigureRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/configure")
 	if operationPath[0] == '/' {
 		operationPath = "." + operationPath
 	}
@@ -4188,6 +7307,249 @@ func NewStopRecordingRequestWithBody(server string, contentType string, body io.
 	return req, nil
 }
 
+// NewDisableScaleToZeroRequest generates requests for DisableScaleToZero
+func NewDisableScaleToZeroRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/scaletozero/disable")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewEnableScaleToZeroRequest generates requests for EnableScaleToZero
+func NewEnableScaleToZeroRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/scaletozero/enable")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewGetTelemetryRequest generates requests for GetTelemetry
+func NewGetTelemetryRequest(server string) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/telemetry")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	return req, nil
+}
+
+// NewPatchTelemetryRequest calls the generic PatchTelemetry builder with application/json body
+func NewPatchTelemetryRequest(server string, body PatchTelemetryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPatchTelemetryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPatchTelemetryRequestWithBody generates requests for PatchTelemetry with any type of body
+func NewPatchTelemetryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/telemetry")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PATCH", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPutTelemetryRequest calls the generic PutTelemetry builder with application/json body
+func NewPutTelemetryRequest(server string, body PutTelemetryJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPutTelemetryRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPutTelemetryRequestWithBody generates requests for PutTelemetry with any type of body
+func NewPutTelemetryRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/telemetry")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("PUT", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewPublishTelemetryEventRequest calls the generic PublishTelemetryEvent builder with application/json body
+func NewPublishTelemetryEventRequest(server string, body PublishTelemetryEventJSONRequestBody) (*http.Request, error) {
+	var bodyReader io.Reader
+	buf, err := json.Marshal(body)
+	if err != nil {
+		return nil, err
+	}
+	bodyReader = bytes.NewReader(buf)
+	return NewPublishTelemetryEventRequestWithBody(server, "application/json", bodyReader)
+}
+
+// NewPublishTelemetryEventRequestWithBody generates requests for PublishTelemetryEvent with any type of body
+func NewPublishTelemetryEventRequestWithBody(server string, contentType string, body io.Reader) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/telemetry/events")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("POST", queryURL.String(), body)
+	if err != nil {
+		return nil, err
+	}
+
+	req.Header.Add("Content-Type", contentType)
+
+	return req, nil
+}
+
+// NewStreamTelemetryEventsRequest generates requests for StreamTelemetryEvents
+func NewStreamTelemetryEventsRequest(server string, params *StreamTelemetryEventsParams) (*http.Request, error) {
+	var err error
+
+	serverURL, err := url.Parse(server)
+	if err != nil {
+		return nil, err
+	}
+
+	operationPath := fmt.Sprintf("/telemetry/stream")
+	if operationPath[0] == '/' {
+		operationPath = "." + operationPath
+	}
+
+	queryURL, err := serverURL.Parse(operationPath)
+	if err != nil {
+		return nil, err
+	}
+
+	req, err := http.NewRequest("GET", queryURL.String(), nil)
+	if err != nil {
+		return nil, err
+	}
+
+	if params != nil {
+
+		if params.LastEventID != nil {
+			var headerParam0 string
+
+			headerParam0, err = runtime.StyleParamWithOptions("simple", false, "Last-Event-ID", *params.LastEventID, runtime.StyleParamOptions{ParamLocation: runtime.ParamLocationHeader, Type: "string", Format: ""})
+			if err != nil {
+				return nil, err
+			}
+
+			req.Header.Set("Last-Event-ID", headerParam0)
+		}
+
+	}
+
+	return req, nil
+}
+
 func (c *Client) applyEditors(ctx context.Context, req *http.Request, additionalEditors []RequestEditorFn) error {
 	for _, r := range c.RequestEditors {
 		if err := r(ctx, req); err != nil {
@@ -4299,6 +7661,9 @@ type ClientWithResponsesInterface interface {
 	TypeTextWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*TypeTextResponse, error)
 
 	TypeTextWithResponse(ctx context.Context, body TypeTextJSONRequestBody, reqEditors ...RequestEditorFn) (*TypeTextResponse, error)
+
+	// ChromiumConfigureWithBodyWithResponse request with any body
+	ChromiumConfigureWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChromiumConfigureResponse, error)
 
 	// PatchDisplayWithBodyWithResponse request with any body
 	PatchDisplayWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchDisplayResponse, error)
@@ -4427,6 +7792,33 @@ type ClientWithResponsesInterface interface {
 	StopRecordingWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*StopRecordingResponse, error)
 
 	StopRecordingWithResponse(ctx context.Context, body StopRecordingJSONRequestBody, reqEditors ...RequestEditorFn) (*StopRecordingResponse, error)
+
+	// DisableScaleToZeroWithResponse request
+	DisableScaleToZeroWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DisableScaleToZeroResponse, error)
+
+	// EnableScaleToZeroWithResponse request
+	EnableScaleToZeroWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EnableScaleToZeroResponse, error)
+
+	// GetTelemetryWithResponse request
+	GetTelemetryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryResponse, error)
+
+	// PatchTelemetryWithBodyWithResponse request with any body
+	PatchTelemetryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTelemetryResponse, error)
+
+	PatchTelemetryWithResponse(ctx context.Context, body PatchTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTelemetryResponse, error)
+
+	// PutTelemetryWithBodyWithResponse request with any body
+	PutTelemetryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutTelemetryResponse, error)
+
+	PutTelemetryWithResponse(ctx context.Context, body PutTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*PutTelemetryResponse, error)
+
+	// PublishTelemetryEventWithBodyWithResponse request with any body
+	PublishTelemetryEventWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishTelemetryEventResponse, error)
+
+	PublishTelemetryEventWithResponse(ctx context.Context, body PublishTelemetryEventJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishTelemetryEventResponse, error)
+
+	// StreamTelemetryEventsWithResponse request
+	StreamTelemetryEventsWithResponse(ctx context.Context, params *StreamTelemetryEventsParams, reqEditors ...RequestEditorFn) (*StreamTelemetryEventsResponse, error)
 }
 
 type PatchChromiumFlagsResponse struct {
@@ -4769,6 +8161,31 @@ func (r TypeTextResponse) Status() string {
 
 // StatusCode returns HTTPResponse.StatusCode
 func (r TypeTextResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type ChromiumConfigureResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *OkResponse
+	JSON400      *BadRequestError
+	JSON409      *ConflictError
+	JSON500      *ChromiumConfigureError
+}
+
+// Status returns HTTPResponse.Status
+func (r ChromiumConfigureResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r ChromiumConfigureResponse) StatusCode() int {
 	if r.HTTPResponse != nil {
 		return r.HTTPResponse.StatusCode
 	}
@@ -5549,6 +8966,166 @@ func (r StopRecordingResponse) StatusCode() int {
 	return 0
 }
 
+type DisableScaleToZeroResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r DisableScaleToZeroResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r DisableScaleToZeroResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type EnableScaleToZeroResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r EnableScaleToZeroResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r EnableScaleToZeroResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type GetTelemetryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TelemetryState
+	JSON404      *NotFoundError
+}
+
+// Status returns HTTPResponse.Status
+func (r GetTelemetryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r GetTelemetryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PatchTelemetryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TelemetryState
+	JSON400      *BadRequestError
+	JSON404      *NotFoundError
+}
+
+// Status returns HTTPResponse.Status
+func (r PatchTelemetryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PatchTelemetryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PutTelemetryResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TelemetryState
+	JSON201      *TelemetryState
+	JSON400      *BadRequestError
+	JSON500      *InternalError
+}
+
+// Status returns HTTPResponse.Status
+func (r PutTelemetryResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PutTelemetryResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type PublishTelemetryEventResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+	JSON200      *TelemetryEnvelope
+	JSON400      *BadRequestError
+}
+
+// Status returns HTTPResponse.Status
+func (r PublishTelemetryEventResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r PublishTelemetryEventResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
+type StreamTelemetryEventsResponse struct {
+	Body         []byte
+	HTTPResponse *http.Response
+}
+
+// Status returns HTTPResponse.Status
+func (r StreamTelemetryEventsResponse) Status() string {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.Status
+	}
+	return http.StatusText(0)
+}
+
+// StatusCode returns HTTPResponse.StatusCode
+func (r StreamTelemetryEventsResponse) StatusCode() int {
+	if r.HTTPResponse != nil {
+		return r.HTTPResponse.StatusCode
+	}
+	return 0
+}
+
 // PatchChromiumFlagsWithBodyWithResponse request with arbitrary body returning *PatchChromiumFlagsResponse
 func (c *ClientWithResponses) PatchChromiumFlagsWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchChromiumFlagsResponse, error) {
 	rsp, err := c.PatchChromiumFlagsWithBody(ctx, contentType, body, reqEditors...)
@@ -5778,6 +9355,15 @@ func (c *ClientWithResponses) TypeTextWithResponse(ctx context.Context, body Typ
 		return nil, err
 	}
 	return ParseTypeTextResponse(rsp)
+}
+
+// ChromiumConfigureWithBodyWithResponse request with arbitrary body returning *ChromiumConfigureResponse
+func (c *ClientWithResponses) ChromiumConfigureWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*ChromiumConfigureResponse, error) {
+	rsp, err := c.ChromiumConfigureWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseChromiumConfigureResponse(rsp)
 }
 
 // PatchDisplayWithBodyWithResponse request with arbitrary body returning *PatchDisplayResponse
@@ -6194,6 +9780,93 @@ func (c *ClientWithResponses) StopRecordingWithResponse(ctx context.Context, bod
 		return nil, err
 	}
 	return ParseStopRecordingResponse(rsp)
+}
+
+// DisableScaleToZeroWithResponse request returning *DisableScaleToZeroResponse
+func (c *ClientWithResponses) DisableScaleToZeroWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*DisableScaleToZeroResponse, error) {
+	rsp, err := c.DisableScaleToZero(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseDisableScaleToZeroResponse(rsp)
+}
+
+// EnableScaleToZeroWithResponse request returning *EnableScaleToZeroResponse
+func (c *ClientWithResponses) EnableScaleToZeroWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*EnableScaleToZeroResponse, error) {
+	rsp, err := c.EnableScaleToZero(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseEnableScaleToZeroResponse(rsp)
+}
+
+// GetTelemetryWithResponse request returning *GetTelemetryResponse
+func (c *ClientWithResponses) GetTelemetryWithResponse(ctx context.Context, reqEditors ...RequestEditorFn) (*GetTelemetryResponse, error) {
+	rsp, err := c.GetTelemetry(ctx, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseGetTelemetryResponse(rsp)
+}
+
+// PatchTelemetryWithBodyWithResponse request with arbitrary body returning *PatchTelemetryResponse
+func (c *ClientWithResponses) PatchTelemetryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PatchTelemetryResponse, error) {
+	rsp, err := c.PatchTelemetryWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTelemetryResponse(rsp)
+}
+
+func (c *ClientWithResponses) PatchTelemetryWithResponse(ctx context.Context, body PatchTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*PatchTelemetryResponse, error) {
+	rsp, err := c.PatchTelemetry(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePatchTelemetryResponse(rsp)
+}
+
+// PutTelemetryWithBodyWithResponse request with arbitrary body returning *PutTelemetryResponse
+func (c *ClientWithResponses) PutTelemetryWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PutTelemetryResponse, error) {
+	rsp, err := c.PutTelemetryWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutTelemetryResponse(rsp)
+}
+
+func (c *ClientWithResponses) PutTelemetryWithResponse(ctx context.Context, body PutTelemetryJSONRequestBody, reqEditors ...RequestEditorFn) (*PutTelemetryResponse, error) {
+	rsp, err := c.PutTelemetry(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePutTelemetryResponse(rsp)
+}
+
+// PublishTelemetryEventWithBodyWithResponse request with arbitrary body returning *PublishTelemetryEventResponse
+func (c *ClientWithResponses) PublishTelemetryEventWithBodyWithResponse(ctx context.Context, contentType string, body io.Reader, reqEditors ...RequestEditorFn) (*PublishTelemetryEventResponse, error) {
+	rsp, err := c.PublishTelemetryEventWithBody(ctx, contentType, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublishTelemetryEventResponse(rsp)
+}
+
+func (c *ClientWithResponses) PublishTelemetryEventWithResponse(ctx context.Context, body PublishTelemetryEventJSONRequestBody, reqEditors ...RequestEditorFn) (*PublishTelemetryEventResponse, error) {
+	rsp, err := c.PublishTelemetryEvent(ctx, body, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParsePublishTelemetryEventResponse(rsp)
+}
+
+// StreamTelemetryEventsWithResponse request returning *StreamTelemetryEventsResponse
+func (c *ClientWithResponses) StreamTelemetryEventsWithResponse(ctx context.Context, params *StreamTelemetryEventsParams, reqEditors ...RequestEditorFn) (*StreamTelemetryEventsResponse, error) {
+	rsp, err := c.StreamTelemetryEvents(ctx, params, reqEditors...)
+	if err != nil {
+		return nil, err
+	}
+	return ParseStreamTelemetryEventsResponse(rsp)
 }
 
 // ParsePatchChromiumFlagsResponse parses an HTTP response from a PatchChromiumFlagsWithResponse call
@@ -6688,6 +10361,53 @@ func ParseTypeTextResponse(rsp *http.Response) (*TypeTextResponse, error) {
 
 	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
 		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseChromiumConfigureResponse parses an HTTP response from a ChromiumConfigureWithResponse call
+func ParseChromiumConfigureResponse(rsp *http.Response) (*ChromiumConfigureResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &ChromiumConfigureResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest OkResponse
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 409:
+		var dest ConflictError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON409 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest ChromiumConfigureError
 		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
 			return nil, err
 		}
@@ -7999,6 +11719,227 @@ func ParseStopRecordingResponse(rsp *http.Response) (*StopRecordingResponse, err
 	return response, nil
 }
 
+// ParseDisableScaleToZeroResponse parses an HTTP response from a DisableScaleToZeroWithResponse call
+func ParseDisableScaleToZeroResponse(rsp *http.Response) (*DisableScaleToZeroResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &DisableScaleToZeroResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseEnableScaleToZeroResponse parses an HTTP response from a EnableScaleToZeroWithResponse call
+func ParseEnableScaleToZeroResponse(rsp *http.Response) (*EnableScaleToZeroResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &EnableScaleToZeroResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseGetTelemetryResponse parses an HTTP response from a GetTelemetryWithResponse call
+func ParseGetTelemetryResponse(rsp *http.Response) (*GetTelemetryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &GetTelemetryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePatchTelemetryResponse parses an HTTP response from a PatchTelemetryWithResponse call
+func ParsePatchTelemetryResponse(rsp *http.Response) (*PatchTelemetryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PatchTelemetryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 404:
+		var dest NotFoundError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON404 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePutTelemetryResponse parses an HTTP response from a PutTelemetryWithResponse call
+func ParsePutTelemetryResponse(rsp *http.Response) (*PutTelemetryResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PutTelemetryResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 201:
+		var dest TelemetryState
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON201 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 500:
+		var dest InternalError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON500 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParsePublishTelemetryEventResponse parses an HTTP response from a PublishTelemetryEventWithResponse call
+func ParsePublishTelemetryEventResponse(rsp *http.Response) (*PublishTelemetryEventResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &PublishTelemetryEventResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	switch {
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 200:
+		var dest TelemetryEnvelope
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON200 = &dest
+
+	case strings.Contains(rsp.Header.Get("Content-Type"), "json") && rsp.StatusCode == 400:
+		var dest BadRequestError
+		if err := json.Unmarshal(bodyBytes, &dest); err != nil {
+			return nil, err
+		}
+		response.JSON400 = &dest
+
+	}
+
+	return response, nil
+}
+
+// ParseStreamTelemetryEventsResponse parses an HTTP response from a StreamTelemetryEventsWithResponse call
+func ParseStreamTelemetryEventsResponse(rsp *http.Response) (*StreamTelemetryEventsResponse, error) {
+	bodyBytes, err := io.ReadAll(rsp.Body)
+	defer func() { _ = rsp.Body.Close() }()
+	if err != nil {
+		return nil, err
+	}
+
+	response := &StreamTelemetryEventsResponse{
+		Body:         bodyBytes,
+		HTTPResponse: rsp,
+	}
+
+	return response, nil
+}
+
 // ServerInterface represents all server handlers.
 type ServerInterface interface {
 	// Update Chromium launch flags and restart
@@ -8046,6 +11987,9 @@ type ServerInterface interface {
 	// Type text on the host computer
 	// (POST /computer/type)
 	TypeText(w http.ResponseWriter, r *http.Request)
+	// Apply batched session and browser configuration plus optional navigation
+	// (POST /configure)
+	ChromiumConfigure(w http.ResponseWriter, r *http.Request)
 	// Update display configuration
 	// (PATCH /display)
 	PatchDisplay(w http.ResponseWriter, r *http.Request)
@@ -8142,6 +12086,27 @@ type ServerInterface interface {
 	// Stop the recording
 	// (POST /recording/stop)
 	StopRecording(w http.ResponseWriter, r *http.Request)
+	// Idempotently disable scale to zero on this VM.
+	// (POST /scaletozero/disable)
+	DisableScaleToZero(w http.ResponseWriter, r *http.Request)
+	// Idempotently enable scale to zero on this VM.
+	// (POST /scaletozero/enable)
+	EnableScaleToZero(w http.ResponseWriter, r *http.Request)
+	// Get telemetry configuration
+	// (GET /telemetry)
+	GetTelemetry(w http.ResponseWriter, r *http.Request)
+	// Update telemetry configuration
+	// (PATCH /telemetry)
+	PatchTelemetry(w http.ResponseWriter, r *http.Request)
+	// Set telemetry configuration
+	// (PUT /telemetry)
+	PutTelemetry(w http.ResponseWriter, r *http.Request)
+	// Publish an event into the telemetry stream
+	// (POST /telemetry/events)
+	PublishTelemetryEvent(w http.ResponseWriter, r *http.Request)
+	// Stream telemetry events as Server-Sent Events
+	// (GET /telemetry/stream)
+	StreamTelemetryEvents(w http.ResponseWriter, r *http.Request, params StreamTelemetryEventsParams)
 }
 
 // Unimplemented server implementation that returns http.StatusNotImplemented for each endpoint.
@@ -8235,6 +12200,12 @@ func (_ Unimplemented) Scroll(w http.ResponseWriter, r *http.Request) {
 // Type text on the host computer
 // (POST /computer/type)
 func (_ Unimplemented) TypeText(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Apply batched session and browser configuration plus optional navigation
+// (POST /configure)
+func (_ Unimplemented) ChromiumConfigure(w http.ResponseWriter, r *http.Request) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -8427,6 +12398,48 @@ func (_ Unimplemented) StartRecording(w http.ResponseWriter, r *http.Request) {
 // Stop the recording
 // (POST /recording/stop)
 func (_ Unimplemented) StopRecording(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Idempotently disable scale to zero on this VM.
+// (POST /scaletozero/disable)
+func (_ Unimplemented) DisableScaleToZero(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Idempotently enable scale to zero on this VM.
+// (POST /scaletozero/enable)
+func (_ Unimplemented) EnableScaleToZero(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Get telemetry configuration
+// (GET /telemetry)
+func (_ Unimplemented) GetTelemetry(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Update telemetry configuration
+// (PATCH /telemetry)
+func (_ Unimplemented) PatchTelemetry(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Set telemetry configuration
+// (PUT /telemetry)
+func (_ Unimplemented) PutTelemetry(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Publish an event into the telemetry stream
+// (POST /telemetry/events)
+func (_ Unimplemented) PublishTelemetryEvent(w http.ResponseWriter, r *http.Request) {
+	w.WriteHeader(http.StatusNotImplemented)
+}
+
+// Stream telemetry events as Server-Sent Events
+// (GET /telemetry/stream)
+func (_ Unimplemented) StreamTelemetryEvents(w http.ResponseWriter, r *http.Request, params StreamTelemetryEventsParams) {
 	w.WriteHeader(http.StatusNotImplemented)
 }
 
@@ -8640,6 +12653,20 @@ func (siw *ServerInterfaceWrapper) TypeText(w http.ResponseWriter, r *http.Reque
 
 	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
 		siw.Handler.TypeText(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// ChromiumConfigure operation middleware
+func (siw *ServerInterfaceWrapper) ChromiumConfigure(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.ChromiumConfigure(w, r)
 	}))
 
 	for _, middleware := range siw.HandlerMiddlewares {
@@ -9367,6 +13394,130 @@ func (siw *ServerInterfaceWrapper) StopRecording(w http.ResponseWriter, r *http.
 	handler.ServeHTTP(w, r)
 }
 
+// DisableScaleToZero operation middleware
+func (siw *ServerInterfaceWrapper) DisableScaleToZero(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.DisableScaleToZero(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// EnableScaleToZero operation middleware
+func (siw *ServerInterfaceWrapper) EnableScaleToZero(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.EnableScaleToZero(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// GetTelemetry operation middleware
+func (siw *ServerInterfaceWrapper) GetTelemetry(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.GetTelemetry(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PatchTelemetry operation middleware
+func (siw *ServerInterfaceWrapper) PatchTelemetry(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PatchTelemetry(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PutTelemetry operation middleware
+func (siw *ServerInterfaceWrapper) PutTelemetry(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PutTelemetry(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// PublishTelemetryEvent operation middleware
+func (siw *ServerInterfaceWrapper) PublishTelemetryEvent(w http.ResponseWriter, r *http.Request) {
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.PublishTelemetryEvent(w, r)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
+// StreamTelemetryEvents operation middleware
+func (siw *ServerInterfaceWrapper) StreamTelemetryEvents(w http.ResponseWriter, r *http.Request) {
+
+	var err error
+
+	// Parameter object where we will unmarshal all parameters from the context
+	var params StreamTelemetryEventsParams
+
+	headers := r.Header
+
+	// ------------- Optional header parameter "Last-Event-ID" -------------
+	if valueList, found := headers[http.CanonicalHeaderKey("Last-Event-ID")]; found {
+		var LastEventID string
+		n := len(valueList)
+		if n != 1 {
+			siw.ErrorHandlerFunc(w, r, &TooManyValuesForParamError{ParamName: "Last-Event-ID", Count: n})
+			return
+		}
+
+		err = runtime.BindStyledParameterWithOptions("simple", "Last-Event-ID", valueList[0], &LastEventID, runtime.BindStyledParameterOptions{ParamLocation: runtime.ParamLocationHeader, Explode: false, Required: false, Type: "string", Format: ""})
+		if err != nil {
+			siw.ErrorHandlerFunc(w, r, &InvalidParamFormatError{ParamName: "Last-Event-ID", Err: err})
+			return
+		}
+
+		params.LastEventID = &LastEventID
+
+	}
+
+	handler := http.Handler(http.HandlerFunc(func(w http.ResponseWriter, r *http.Request) {
+		siw.Handler.StreamTelemetryEvents(w, r, params)
+	}))
+
+	for _, middleware := range siw.HandlerMiddlewares {
+		handler = middleware(handler)
+	}
+
+	handler.ServeHTTP(w, r)
+}
+
 type UnescapedCookieParamError struct {
 	ParamName string
 	Err       error
@@ -9526,6 +13677,9 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 		r.Post(options.BaseURL+"/computer/type", wrapper.TypeText)
 	})
 	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/configure", wrapper.ChromiumConfigure)
+	})
+	r.Group(func(r chi.Router) {
 		r.Patch(options.BaseURL+"/display", wrapper.PatchDisplay)
 	})
 	r.Group(func(r chi.Router) {
@@ -9620,6 +13774,27 @@ func HandlerWithOptions(si ServerInterface, options ChiServerOptions) http.Handl
 	})
 	r.Group(func(r chi.Router) {
 		r.Post(options.BaseURL+"/recording/stop", wrapper.StopRecording)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/scaletozero/disable", wrapper.DisableScaleToZero)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/scaletozero/enable", wrapper.EnableScaleToZero)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/telemetry", wrapper.GetTelemetry)
+	})
+	r.Group(func(r chi.Router) {
+		r.Patch(options.BaseURL+"/telemetry", wrapper.PatchTelemetry)
+	})
+	r.Group(func(r chi.Router) {
+		r.Put(options.BaseURL+"/telemetry", wrapper.PutTelemetry)
+	})
+	r.Group(func(r chi.Router) {
+		r.Post(options.BaseURL+"/telemetry/events", wrapper.PublishTelemetryEvent)
+	})
+	r.Group(func(r chi.Router) {
+		r.Get(options.BaseURL+"/telemetry/stream", wrapper.StreamTelemetryEvents)
 	})
 
 	return r
@@ -10131,6 +14306,50 @@ func (response TypeText400JSONResponse) VisitTypeTextResponse(w http.ResponseWri
 type TypeText500JSONResponse struct{ InternalErrorJSONResponse }
 
 func (response TypeText500JSONResponse) VisitTypeTextResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type ChromiumConfigureRequestObject struct {
+	Body *multipart.Reader
+}
+
+type ChromiumConfigureResponseObject interface {
+	VisitChromiumConfigureResponse(w http.ResponseWriter) error
+}
+
+type ChromiumConfigure200JSONResponse OkResponse
+
+func (response ChromiumConfigure200JSONResponse) VisitChromiumConfigureResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type ChromiumConfigure400JSONResponse struct{ BadRequestErrorJSONResponse }
+
+func (response ChromiumConfigure400JSONResponse) VisitChromiumConfigureResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type ChromiumConfigure409JSONResponse struct{ ConflictErrorJSONResponse }
+
+func (response ChromiumConfigure409JSONResponse) VisitChromiumConfigureResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(409)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type ChromiumConfigure500JSONResponse ChromiumConfigureError
+
+func (response ChromiumConfigure500JSONResponse) VisitChromiumConfigureResponse(w http.ResponseWriter) error {
 	w.Header().Set("Content-Type", "application/json")
 	w.WriteHeader(500)
 
@@ -10880,6 +15099,8 @@ func (response StreamFsEvents200TexteventStreamResponse) VisitStreamFsEventsResp
 		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
 	}
 	w.Header().Set("X-SSE-Content-Type", fmt.Sprint(response.Headers.XSSEContentType))
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("X-Accel-Buffering", "no")
 	w.WriteHeader(200)
 
 	if closer, ok := response.Body.(io.ReadCloser); ok {
@@ -11006,6 +15227,8 @@ func (response LogsStream200TexteventStreamResponse) VisitLogsStreamResponse(w h
 		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
 	}
 	w.Header().Set("X-SSE-Content-Type", fmt.Sprint(response.Headers.XSSEContentType))
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("X-Accel-Buffering", "no")
 	w.WriteHeader(200)
 
 	if closer, ok := response.Body.(io.ReadCloser); ok {
@@ -11345,6 +15568,8 @@ func (response ProcessStdoutStream200TexteventStreamResponse) VisitProcessStdout
 		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
 	}
 	w.Header().Set("X-SSE-Content-Type", fmt.Sprint(response.Headers.XSSEContentType))
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("X-Accel-Buffering", "no")
 	w.WriteHeader(200)
 
 	if closer, ok := response.Body.(io.ReadCloser); ok {
@@ -11633,6 +15858,241 @@ func (response StopRecording500JSONResponse) VisitStopRecordingResponse(w http.R
 	return json.NewEncoder(w).Encode(response)
 }
 
+type DisableScaleToZeroRequestObject struct {
+}
+
+type DisableScaleToZeroResponseObject interface {
+	VisitDisableScaleToZeroResponse(w http.ResponseWriter) error
+}
+
+type DisableScaleToZero204Response struct {
+}
+
+func (response DisableScaleToZero204Response) VisitDisableScaleToZeroResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type DisableScaleToZero500JSONResponse struct{ InternalErrorJSONResponse }
+
+func (response DisableScaleToZero500JSONResponse) VisitDisableScaleToZeroResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type EnableScaleToZeroRequestObject struct {
+}
+
+type EnableScaleToZeroResponseObject interface {
+	VisitEnableScaleToZeroResponse(w http.ResponseWriter) error
+}
+
+type EnableScaleToZero204Response struct {
+}
+
+func (response EnableScaleToZero204Response) VisitEnableScaleToZeroResponse(w http.ResponseWriter) error {
+	w.WriteHeader(204)
+	return nil
+}
+
+type EnableScaleToZero500JSONResponse struct{ InternalErrorJSONResponse }
+
+func (response EnableScaleToZero500JSONResponse) VisitEnableScaleToZeroResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetTelemetryRequestObject struct {
+}
+
+type GetTelemetryResponseObject interface {
+	VisitGetTelemetryResponse(w http.ResponseWriter) error
+}
+
+type GetTelemetry200JSONResponse TelemetryState
+
+func (response GetTelemetry200JSONResponse) VisitGetTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type GetTelemetry404JSONResponse struct{ NotFoundErrorJSONResponse }
+
+func (response GetTelemetry404JSONResponse) VisitGetTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PatchTelemetryRequestObject struct {
+	Body *PatchTelemetryJSONRequestBody
+}
+
+type PatchTelemetryResponseObject interface {
+	VisitPatchTelemetryResponse(w http.ResponseWriter) error
+}
+
+type PatchTelemetry200JSONResponse TelemetryState
+
+func (response PatchTelemetry200JSONResponse) VisitPatchTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PatchTelemetry400JSONResponse struct{ BadRequestErrorJSONResponse }
+
+func (response PatchTelemetry400JSONResponse) VisitPatchTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PatchTelemetry404JSONResponse struct{ NotFoundErrorJSONResponse }
+
+func (response PatchTelemetry404JSONResponse) VisitPatchTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(404)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PutTelemetryRequestObject struct {
+	Body *PutTelemetryJSONRequestBody
+}
+
+type PutTelemetryResponseObject interface {
+	VisitPutTelemetryResponse(w http.ResponseWriter) error
+}
+
+type PutTelemetry200JSONResponse TelemetryState
+
+func (response PutTelemetry200JSONResponse) VisitPutTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PutTelemetry201JSONResponse TelemetryState
+
+func (response PutTelemetry201JSONResponse) VisitPutTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(201)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PutTelemetry400JSONResponse struct{ BadRequestErrorJSONResponse }
+
+func (response PutTelemetry400JSONResponse) VisitPutTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PutTelemetry500JSONResponse struct{ InternalErrorJSONResponse }
+
+func (response PutTelemetry500JSONResponse) VisitPutTelemetryResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(500)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PublishTelemetryEventRequestObject struct {
+	Body *PublishTelemetryEventJSONRequestBody
+}
+
+type PublishTelemetryEventResponseObject interface {
+	VisitPublishTelemetryEventResponse(w http.ResponseWriter) error
+}
+
+type PublishTelemetryEvent200JSONResponse TelemetryEnvelope
+
+func (response PublishTelemetryEvent200JSONResponse) VisitPublishTelemetryEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(200)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type PublishTelemetryEvent400JSONResponse struct{ BadRequestErrorJSONResponse }
+
+func (response PublishTelemetryEvent400JSONResponse) VisitPublishTelemetryEventResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "application/json")
+	w.WriteHeader(400)
+
+	return json.NewEncoder(w).Encode(response)
+}
+
+type StreamTelemetryEventsRequestObject struct {
+	Params StreamTelemetryEventsParams
+}
+
+type StreamTelemetryEventsResponseObject interface {
+	VisitStreamTelemetryEventsResponse(w http.ResponseWriter) error
+}
+
+type StreamTelemetryEvents200ResponseHeaders struct {
+	XSSEContentType string
+}
+
+type StreamTelemetryEvents200TexteventStreamResponse struct {
+	Body          io.Reader
+	Headers       StreamTelemetryEvents200ResponseHeaders
+	ContentLength int64
+}
+
+func (response StreamTelemetryEvents200TexteventStreamResponse) VisitStreamTelemetryEventsResponse(w http.ResponseWriter) error {
+	w.Header().Set("Content-Type", "text/event-stream")
+	if response.ContentLength != 0 {
+		w.Header().Set("Content-Length", fmt.Sprint(response.ContentLength))
+	}
+	w.Header().Set("X-SSE-Content-Type", fmt.Sprint(response.Headers.XSSEContentType))
+	w.Header().Set("Cache-Control", "no-cache")
+	w.Header().Set("X-Accel-Buffering", "no")
+	w.WriteHeader(200)
+
+	if closer, ok := response.Body.(io.ReadCloser); ok {
+		defer closer.Close()
+	}
+	flusher, ok := w.(http.Flusher)
+	if !ok {
+		// If w doesn't support flushing, might as well use io.Copy
+		_, err := io.Copy(w, response.Body)
+		return err
+	}
+
+	// Use a buffer for efficient copying and flushing
+	buf := make([]byte, 4096) // text/event-stream are usually very small messages
+	for {
+		n, err := response.Body.Read(buf)
+		if n > 0 {
+			if _, werr := w.Write(buf[:n]); werr != nil {
+				return werr
+			}
+			flusher.Flush() // Flush after each write
+		}
+		if err != nil {
+			if err == io.EOF {
+				return nil // End of file, no error
+			}
+			return err
+		}
+	}
+}
+
 // StrictServerInterface represents all server handlers.
 type StrictServerInterface interface {
 	// Update Chromium launch flags and restart
@@ -11680,6 +16140,9 @@ type StrictServerInterface interface {
 	// Type text on the host computer
 	// (POST /computer/type)
 	TypeText(ctx context.Context, request TypeTextRequestObject) (TypeTextResponseObject, error)
+	// Apply batched session and browser configuration plus optional navigation
+	// (POST /configure)
+	ChromiumConfigure(ctx context.Context, request ChromiumConfigureRequestObject) (ChromiumConfigureResponseObject, error)
 	// Update display configuration
 	// (PATCH /display)
 	PatchDisplay(ctx context.Context, request PatchDisplayRequestObject) (PatchDisplayResponseObject, error)
@@ -11776,6 +16239,27 @@ type StrictServerInterface interface {
 	// Stop the recording
 	// (POST /recording/stop)
 	StopRecording(ctx context.Context, request StopRecordingRequestObject) (StopRecordingResponseObject, error)
+	// Idempotently disable scale to zero on this VM.
+	// (POST /scaletozero/disable)
+	DisableScaleToZero(ctx context.Context, request DisableScaleToZeroRequestObject) (DisableScaleToZeroResponseObject, error)
+	// Idempotently enable scale to zero on this VM.
+	// (POST /scaletozero/enable)
+	EnableScaleToZero(ctx context.Context, request EnableScaleToZeroRequestObject) (EnableScaleToZeroResponseObject, error)
+	// Get telemetry configuration
+	// (GET /telemetry)
+	GetTelemetry(ctx context.Context, request GetTelemetryRequestObject) (GetTelemetryResponseObject, error)
+	// Update telemetry configuration
+	// (PATCH /telemetry)
+	PatchTelemetry(ctx context.Context, request PatchTelemetryRequestObject) (PatchTelemetryResponseObject, error)
+	// Set telemetry configuration
+	// (PUT /telemetry)
+	PutTelemetry(ctx context.Context, request PutTelemetryRequestObject) (PutTelemetryResponseObject, error)
+	// Publish an event into the telemetry stream
+	// (POST /telemetry/events)
+	PublishTelemetryEvent(ctx context.Context, request PublishTelemetryEventRequestObject) (PublishTelemetryEventResponseObject, error)
+	// Stream telemetry events as Server-Sent Events
+	// (GET /telemetry/stream)
+	StreamTelemetryEvents(ctx context.Context, request StreamTelemetryEventsRequestObject) (StreamTelemetryEventsResponseObject, error)
 }
 
 type StrictHandlerFunc = strictnethttp.StrictHTTPHandlerFunc
@@ -12254,6 +16738,37 @@ func (sh *strictHandler) TypeText(w http.ResponseWriter, r *http.Request) {
 		sh.options.ResponseErrorHandlerFunc(w, r, err)
 	} else if validResponse, ok := response.(TypeTextResponseObject); ok {
 		if err := validResponse.VisitTypeTextResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// ChromiumConfigure operation middleware
+func (sh *strictHandler) ChromiumConfigure(w http.ResponseWriter, r *http.Request) {
+	var request ChromiumConfigureRequestObject
+
+	if reader, err := r.MultipartReader(); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode multipart body: %w", err))
+		return
+	} else {
+		request.Body = reader
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.ChromiumConfigure(ctx, request.(ChromiumConfigureRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "ChromiumConfigure")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(ChromiumConfigureResponseObject); ok {
+		if err := validResponse.VisitChromiumConfigureResponse(w); err != nil {
 			sh.options.ResponseErrorHandlerFunc(w, r, err)
 		}
 	} else if response != nil {
@@ -13203,162 +17718,525 @@ func (sh *strictHandler) StopRecording(w http.ResponseWriter, r *http.Request) {
 	}
 }
 
+// DisableScaleToZero operation middleware
+func (sh *strictHandler) DisableScaleToZero(w http.ResponseWriter, r *http.Request) {
+	var request DisableScaleToZeroRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.DisableScaleToZero(ctx, request.(DisableScaleToZeroRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "DisableScaleToZero")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(DisableScaleToZeroResponseObject); ok {
+		if err := validResponse.VisitDisableScaleToZeroResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// EnableScaleToZero operation middleware
+func (sh *strictHandler) EnableScaleToZero(w http.ResponseWriter, r *http.Request) {
+	var request EnableScaleToZeroRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.EnableScaleToZero(ctx, request.(EnableScaleToZeroRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "EnableScaleToZero")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(EnableScaleToZeroResponseObject); ok {
+		if err := validResponse.VisitEnableScaleToZeroResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// GetTelemetry operation middleware
+func (sh *strictHandler) GetTelemetry(w http.ResponseWriter, r *http.Request) {
+	var request GetTelemetryRequestObject
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.GetTelemetry(ctx, request.(GetTelemetryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "GetTelemetry")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(GetTelemetryResponseObject); ok {
+		if err := validResponse.VisitGetTelemetryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PatchTelemetry operation middleware
+func (sh *strictHandler) PatchTelemetry(w http.ResponseWriter, r *http.Request) {
+	var request PatchTelemetryRequestObject
+
+	var body PatchTelemetryJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PatchTelemetry(ctx, request.(PatchTelemetryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PatchTelemetry")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PatchTelemetryResponseObject); ok {
+		if err := validResponse.VisitPatchTelemetryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PutTelemetry operation middleware
+func (sh *strictHandler) PutTelemetry(w http.ResponseWriter, r *http.Request) {
+	var request PutTelemetryRequestObject
+
+	var body PutTelemetryJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		if !errors.Is(err, io.EOF) {
+			sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+			return
+		}
+	} else {
+		request.Body = &body
+	}
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PutTelemetry(ctx, request.(PutTelemetryRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PutTelemetry")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PutTelemetryResponseObject); ok {
+		if err := validResponse.VisitPutTelemetryResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// PublishTelemetryEvent operation middleware
+func (sh *strictHandler) PublishTelemetryEvent(w http.ResponseWriter, r *http.Request) {
+	var request PublishTelemetryEventRequestObject
+
+	var body PublishTelemetryEventJSONRequestBody
+	if err := json.NewDecoder(r.Body).Decode(&body); err != nil {
+		sh.options.RequestErrorHandlerFunc(w, r, fmt.Errorf("can't decode JSON body: %w", err))
+		return
+	}
+	request.Body = &body
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.PublishTelemetryEvent(ctx, request.(PublishTelemetryEventRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "PublishTelemetryEvent")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(PublishTelemetryEventResponseObject); ok {
+		if err := validResponse.VisitPublishTelemetryEventResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
+// StreamTelemetryEvents operation middleware
+func (sh *strictHandler) StreamTelemetryEvents(w http.ResponseWriter, r *http.Request, params StreamTelemetryEventsParams) {
+	var request StreamTelemetryEventsRequestObject
+
+	request.Params = params
+
+	handler := func(ctx context.Context, w http.ResponseWriter, r *http.Request, request interface{}) (interface{}, error) {
+		return sh.ssi.StreamTelemetryEvents(ctx, request.(StreamTelemetryEventsRequestObject))
+	}
+	for _, middleware := range sh.middlewares {
+		handler = middleware(handler, "StreamTelemetryEvents")
+	}
+
+	response, err := handler(r.Context(), w, r, request)
+
+	if err != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, err)
+	} else if validResponse, ok := response.(StreamTelemetryEventsResponseObject); ok {
+		if err := validResponse.VisitStreamTelemetryEventsResponse(w); err != nil {
+			sh.options.ResponseErrorHandlerFunc(w, r, err)
+		}
+	} else if response != nil {
+		sh.options.ResponseErrorHandlerFunc(w, r, fmt.Errorf("unexpected response type: %T", response))
+	}
+}
+
 // Base64 encoded, gzipped, json marshaled Swagger object
 var swaggerSpec = []string{
 
-	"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",
-	"/6IOz88DwgAA",
+	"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",
+	"IvFk6Ub/vwEAAP//O92XVQ+aAQA=",
 }
 
 // GetSwagger returns the content of the embedded swagger specification file

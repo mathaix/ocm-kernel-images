@@ -19,16 +19,18 @@ import (
 	chiMiddleware "github.com/go-chi/chi/v5/middleware"
 	"golang.org/x/sync/errgroup"
 
-	serverpkg "github.com/onkernel/kernel-images/server"
-	"github.com/onkernel/kernel-images/server/cmd/api/api"
-	"github.com/onkernel/kernel-images/server/cmd/config"
-	"github.com/onkernel/kernel-images/server/lib/chromedriverproxy"
-	"github.com/onkernel/kernel-images/server/lib/devtoolsproxy"
-	"github.com/onkernel/kernel-images/server/lib/logger"
-	"github.com/onkernel/kernel-images/server/lib/nekoclient"
-	oapi "github.com/onkernel/kernel-images/server/lib/oapi"
-	"github.com/onkernel/kernel-images/server/lib/recorder"
-	"github.com/onkernel/kernel-images/server/lib/scaletozero"
+	serverpkg "github.com/kernel/kernel-images/server"
+	"github.com/kernel/kernel-images/server/cmd/api/api"
+	"github.com/kernel/kernel-images/server/cmd/config"
+	"github.com/kernel/kernel-images/server/lib/chromedriverproxy"
+	"github.com/kernel/kernel-images/server/lib/devtoolsproxy"
+	"github.com/kernel/kernel-images/server/lib/events"
+	"github.com/kernel/kernel-images/server/lib/logger"
+	"github.com/kernel/kernel-images/server/lib/nekoclient"
+	oapi "github.com/kernel/kernel-images/server/lib/oapi"
+	"github.com/kernel/kernel-images/server/lib/recorder"
+	"github.com/kernel/kernel-images/server/lib/scaletozero"
+	"github.com/kernel/kernel-images/server/lib/telemetry"
 )
 
 func main() {
@@ -49,9 +51,10 @@ func main() {
 	// ensure ffmpeg is available
 	mustFFmpeg()
 
-	stz := scaletozero.NewDebouncedController(scaletozero.NewUnikraftCloudController())
+	stz := scaletozero.NewDebouncedControllerWithCooldown(scaletozero.NewUnikraftCloudController(), config.ScaleToZeroCooldown)
 	r := chi.NewRouter()
 	r.Use(
+		chiMiddleware.RequestID,
 		chiMiddleware.Logger,
 		chiMiddleware.Recoverer,
 		func(next http.Handler) http.Handler {
@@ -90,19 +93,47 @@ func main() {
 		os.Exit(1)
 	}
 
+	// Construct events pipeline
+	eventStream, err := events.NewEventStream(events.EventStreamConfig{
+		RingCapacity: 1024,
+	})
+	if err != nil {
+		slogger.Error("failed to create event stream", "err", err)
+		os.Exit(1)
+	}
+	telemetrySession := telemetry.NewTelemetrySession(eventStream)
+
+	// Optional S2 storage sink.
+	var s2Writer *events.S2StorageWriter
+	if config.S2Basin != "" && config.S2AccessToken != "" && config.S2Stream != "" {
+		slogger.Info("S2 storage enabled", "basin", config.S2Basin, "stream", config.S2Stream)
+		s2Writer = events.NewS2StorageWriter(eventStream, config.S2Basin, config.S2AccessToken, config.S2Stream, events.S2Config{}, slogger)
+		if err := s2Writer.Start(ctx); err != nil {
+			slogger.Error("failed to start S2 storage writer", "err", err)
+			os.Exit(1)
+		}
+	}
+
 	apiService, err := api.New(
 		recorder.NewFFmpegManager(),
 		recorder.NewFFmpegRecorderFactory(config.PathToFFmpeg, defaultParams, stz),
 		upstreamMgr,
 		stz,
 		nekoAuthClient,
+		telemetrySession,
+		eventStream,
+		config.DisplayNum,
 	)
 	if err != nil {
 		slogger.Error("failed to create api service", "err", err)
 		os.Exit(1)
 	}
 
-	strictHandler := oapi.NewStrictHandler(apiService, nil)
+	// api_call event emission. Off until the telemetry handlers flip it on.
+	r.Use(api.TelemetryHTTPMiddleware(telemetrySession.Publish))
+	strictHandler := oapi.NewStrictHandler(apiService, []oapi.StrictMiddlewareFunc{
+		api.TelemetryStrictMiddleware(),
+	})
 	oapi.HandlerFromMux(strictHandler, r)
 
 	// endpoints to expose the spec
@@ -172,7 +203,7 @@ func main() {
 	rDevtools.Get("/json/list", jsonTargetHandler)
 	rDevtools.Get("/json/list/", jsonTargetHandler)
 	rDevtools.Get("/*", func(w http.ResponseWriter, r *http.Request) {
-		devtoolsproxy.WebSocketProxyHandler(upstreamMgr, slogger, config.LogCDPMessages, stz).ServeHTTP(w, r)
+		devtoolsproxy.WebSocketProxyHandler(upstreamMgr, slogger, config.LogCDPMessages, stz, telemetrySession.Publish).ServeHTTP(w, r)
 	})
 
 	srvDevtools := &http.Server{
@@ -253,6 +284,16 @@ func main() {
 
 	if err := g.Wait(); err != nil {
 		slogger.Error("server failed to shutdown", "err", err)
+	}
+
+	// s2Writer shuts down after the servers above, since they might produce events we
+	// want to capture into the stream; we must let them finish before closing the writer.
+	if s2Writer != nil {
+		stopCtx, stopCancel := context.WithTimeout(context.Background(), 10*time.Second)
+		defer stopCancel()
+		if err := s2Writer.Stop(stopCtx); err != nil {
+			slogger.Error("s2 storage writer stop failed", "err", err)
+		}
 	}
 }
 
